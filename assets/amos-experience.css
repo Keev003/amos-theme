@@ -1,0 +1,186 @@
+/* AMOS experience layer: a few deliberate moments on top of Studio. */
+
+/* Page loads: the old page lifts away, the header stays put, the new page arrives in layers */
+@view-transition { navigation: auto; }
+.section-header { view-transition-name: amos-header; }
+::view-transition-group(amos-header) { animation: none; }
+::view-transition-old(root) {
+  animation: amos-leave 0.28s cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(root) { animation: none; }
+@keyframes amos-leave {
+  to { opacity: 0; transform: translateY(-1.2rem); }
+}
+@keyframes amos-arrive {
+  from { opacity: 0; transform: translateY(2.4rem); }
+}
+@keyframes amos-fade-in {
+  from { opacity: 0; }
+}
+
+/* Every page: its first sections arrive one after another */
+#MainContent > .shopify-section {
+  animation: amos-arrive 0.8s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+#MainContent > .shopify-section:nth-child(2) { animation-delay: 0.1s; }
+#MainContent > .shopify-section:nth-child(3) { animation-delay: 0.2s; }
+#MainContent > .shopify-section:nth-child(n + 4) { animation-delay: 0.3s; }
+#MainContent > .shopify-section:has(.slideshow) { animation-name: amos-fade-in; }
+
+/* Shop grids: products settle in one by one */
+.product-grid > .grid__item {
+  animation: amos-arrive 0.7s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+  animation-delay: 0.45s;
+}
+.product-grid > .grid__item:nth-child(1) { animation-delay: 0.2s; }
+.product-grid > .grid__item:nth-child(2) { animation-delay: 0.25s; }
+.product-grid > .grid__item:nth-child(3) { animation-delay: 0.3s; }
+.product-grid > .grid__item:nth-child(4) { animation-delay: 0.35s; }
+.product-grid > .grid__item:nth-child(5) { animation-delay: 0.4s; }
+
+/* Loading line: a thin green thread across the top while the next page loads */
+.amos-loadbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1000;
+  height: 2px;
+  background: rgb(var(--color-foreground));
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+  pointer-events: none;
+}
+.amos-leaving .amos-loadbar {
+  opacity: 1;
+  transform: scaleX(0.85);
+  transition: transform 2.4s cubic-bezier(0.1, 0.7, 0.1, 1), opacity 0.2s ease;
+}
+
+/* Hero: the one orchestrated entrance. Image settles, then the words arrive. */
+@keyframes amos-settle {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+@keyframes amos-rise {
+  from { opacity: 0; transform: translateY(1.4rem); }
+  to { opacity: 1; transform: none; }
+}
+.slideshow .banner__media { overflow: hidden; }
+.slideshow .banner__media img {
+  animation: amos-settle 2.4s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+.slideshow .banner__box > * {
+  animation: amos-rise 0.9s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+.slideshow .banner__box > *:nth-child(1) { animation-delay: 0.45s; }
+.slideshow .banner__box > *:nth-child(2) { animation-delay: 0.6s; }
+.slideshow .banner__box > *:nth-child(3) { animation-delay: 0.75s; }
+.slideshow .banner__heading {
+  font-size: clamp(4rem, 7.2vw, 9.6rem);
+  line-height: 0.98;
+  max-width: 11ch;
+}
+
+/* Navigation: a line draws in under the link instead of a plain underline */
+.header__menu-item span {
+  text-decoration: none !important;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 0.2rem;
+  transition: background-size 0.35s ease;
+}
+.header__menu-item:hover span,
+.header__active-menu-item {
+  background-size: 100% 1px;
+}
+
+/* Buttons: calm, tracked labels; outline buttons fill on hover */
+.button,
+.shopify-payment-button__button--unbranded {
+  letter-spacing: 0.08em;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.15s ease;
+}
+.button--secondary:hover {
+  background-color: rgb(var(--color-foreground));
+  color: rgb(var(--color-background));
+}
+
+/* Product cards: a slow push-in on hover, second image cross-fades in */
+.card-wrapper .card__media img {
+  transition: transform 1.2s cubic-bezier(0.2, 0.6, 0.2, 1), opacity 0.6s ease;
+}
+.card-wrapper:hover .card__media img {
+  transform: scale(1.035);
+}
+.card-wrapper .card__heading {
+  font-weight: 500;
+}
+
+/* Manifesto: words light up as the statement scrolls past */
+[id$='__manifesto'] .rich-text__heading {
+  font-size: clamp(3.6rem, 6vw, 7.2rem);
+  line-height: 1.05;
+  max-width: 18ch;
+  margin-inline: auto;
+}
+.amos-word {
+  opacity: 0.2;
+  transition: opacity 0.5s ease;
+}
+.amos-word.is-lit {
+  opacity: 1;
+}
+
+/* Mobile buy bar: Add to cart stays in reach after scrolling past it */
+.amos-buybar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.2rem 1.6rem calc(1.2rem + env(safe-area-inset-bottom));
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  border-top: 1px solid rgba(var(--color-foreground), 0.12);
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+.amos-buybar.is-visible { transform: none; }
+.amos-buybar__info { flex: 1; min-width: 0; }
+.amos-buybar__title {
+  margin: 0;
+  font-size: 1.4rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.amos-buybar__price { margin: 0; font-size: 1.3rem; opacity: 0.75; }
+.amos-buybar .button { flex: 0 0 auto; min-height: 4.4rem; padding: 0 2rem; }
+@media screen and (min-width: 750px) {
+  .amos-buybar { display: none; }
+}
+
+/* Press feedback: everything you tap gives a small, physical response */
+.button:active:not([disabled]),
+.amos-pillar__toggle:active,
+.amos-worlds__word:active {
+  transform: scale(0.97);
+}
+.card-wrapper .card__inner { transition: transform 0.15s ease; }
+.card-wrapper:active .card__inner { transform: scale(0.985); }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  #MainContent > .shopify-section,
+  .product-grid > .grid__item { animation: none; }
+  .amos-leaving .amos-loadbar { transition: none; }
+  .slideshow .banner__media img,
+  .slideshow .banner__box > * { animation: none; }
+  .card-wrapper:hover .card__media img { transform: none; }
+  .amos-word { opacity: 1; }
+  .amos-buybar { transition: none; }
+  .button:active:not([disabled]),
+  .amos-pillar__toggle:active,
+  .amos-worlds__word:active,
+  .card-wrapper:active .card__inner { transform: none; }
+}

@@ -1,0 +1,144 @@
+{%- liquid
+  assign banner = section.settings.image | default: collection.image
+  assign title = collection.title
+  if collection.handle == 'all' or collection.handle == blank
+    assign title = section.settings.all_title
+  endif
+  assign tile_after = section.settings.tile_after
+  assign kicker = section.settings.kicker
+  assign empty_text = section.settings.empty_text
+  assign empty_link_label = ''
+  if collection.handle == 'block'
+    assign kicker = section.settings.block_kicker | default: kicker
+    assign empty_text = section.settings.block_empty_text | default: empty_text
+    assign empty_link_label = section.settings.block_empty_link
+  endif
+-%}
+<section class="r-coll">
+  <header class="r-coll__hero{% if banner != blank %} has-image{% endif %}"{% if banner != blank %} data-r-dark{% endif %}>
+    {%- if banner != blank -%}
+      <div class="r-coll__bg" style="--pos: {{ section.settings.position }};">
+        {{ banner | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 1800, 2400', sizes: '100vw', alt: '', loading: 'eager', fetchpriority: 'high' }}
+      </div>
+    {%- endif -%}
+    <p class="r-coll__kicker"><span class="r-label">( {{ kicker | escape }} )</span></p>
+    <h1 class="r-coll__title">
+      <span class="r-line" style="--i: 0;"><span>{{ title | escape }}</span></span>
+    </h1>
+    <p class="r-coll__count">( {{ collection.products_count | prepend: '0' | slice: -2, 2 }} ) {% if collection.products_count == 1 %}Product{% else %}Products{% endif %}</p>
+    {%- if collection.description != blank -%}<div class="r-coll__desc">{{ collection.description | strip_html | truncate: 220 }}</div>{%- endif -%}
+  </header>
+
+  {%- paginate collection.products by 24 -%}
+    <div class="r-coll__bar">
+      <nav class="r-coll__filters" aria-label="Collections">
+        <a href="{{ routes.all_products_collection_url }}"{% if collection.handle == 'all' %} aria-current="page"{% endif %}>All</a>
+        {%- for c in collections -%}
+          {%- if c.handle != 'frontpage' and c.handle != 'all' -%}
+            <a href="{{ c.url }}"{% if c.handle == collection.handle %} aria-current="page"{% endif %}>{{ c.title | escape }} <sup>{{ c.products_count }}</sup></a>
+          {%- endif -%}
+        {%- endfor -%}
+      </nav>
+      <label class="r-coll__sort">
+        <span>Sort</span>
+        <select data-r-sort aria-label="Sort products">
+          {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+          {%- endfor -%}
+        </select>
+      </label>
+    </div>
+
+    {%- if collection.products.size == 0 -%}
+      <div class="r-coll__empty">
+        <p class="r-label">( {{ section.settings.empty_label | escape }} )</p>
+        <p class="r-coll__empty-text">{{ empty_text | escape }}</p>
+        {%- if empty_link_label != blank -%}
+          <a class="r-bracket" href="#AmosPollSection">{{ empty_link_label | escape }}</a>
+        {%- else -%}
+          <a class="r-bracket" href="{{ routes.all_products_collection_url }}">Shop all products</a>
+        {%- endif -%}
+      </div>
+    {%- else -%}
+      <ul class="r-coll__grid" role="list">
+        {%- for product in collection.products -%}
+          <li class="r-coll__item">
+            <a class="r-card" href="{{ product.url }}">
+              <div class="r-card__media">
+                {%- if product.featured_media -%}
+                  {{ product.featured_media | image_url: width: 1400 | image_tag: widths: '500, 800, 1100, 1400', sizes: '(min-width: 990px) 33vw, 50vw', alt: product.featured_media.alt | default: product.title, loading: 'lazy' }}
+                {%- endif -%}
+                {%- if product.media.size > 1 -%}
+                  {{ product.media[1] | image_url: width: 1400 | image_tag: widths: '500, 800, 1100, 1400', sizes: '(min-width: 990px) 33vw, 50vw', alt: '', loading: 'lazy' }}
+                {%- endif -%}
+                <span class="r-card__no">( {{ forloop.index | prepend: '0' | slice: -2, 2 }} )</span>
+                {%- unless product.available -%}<span class="r-card__tag">Sold out</span>{%- endunless -%}
+              </div>
+              <div class="r-card__info">
+                {%- assign parts = product.title | split: ' - ' -%}
+                <h2 class="r-card__title">{{ parts.first | escape }}{% if parts.size > 1 %}<span class="r-card__sub">[{{ parts.last | escape }}]</span>{% endif %}</h2>
+                <p class="r-card__price">
+                  {{ product.price | money }}
+                  {%- if product.compare_at_price > product.price -%}<s>{{ product.compare_at_price | money }}</s>{%- endif -%}
+                </p>
+                <svg class="r-card__arrow" aria-hidden="true" focusable="false" viewBox="0 0 16 12" width="16" height="12"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+              </div>
+            </a>
+          </li>
+          {%- if forloop.index == tile_after and section.settings.tile_image != blank and paginate.current_page == 1 -%}
+            <li class="r-coll__tile">
+              <a href="{{ section.settings.tile_link | default: '/pages/our-story' }}">
+                {{ section.settings.tile_image | image_url: width: 1800 | image_tag: widths: '600, 900, 1200, 1800', sizes: '(min-width: 990px) 33vw, 100vw', alt: section.settings.tile_image.alt, loading: 'lazy' }}
+                <span class="r-coll__tile-text">
+                  <span class="r-label">( {{ section.settings.tile_label | escape }} )</span>
+                  <span class="r-coll__tile-big">{{ section.settings.tile_text | escape }}</span>
+                  <span class="r-bracket">{{ section.settings.tile_link_label | escape }}</span>
+                </span>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+      {%- if paginate.pages > 1 -%}
+        <nav class="r-coll__pages" aria-label="Pages">
+          {%- if paginate.previous -%}<a class="r-bracket" href="{{ paginate.previous.url }}">Previous</a>{%- endif -%}
+          <span>{{ paginate.current_page }} / {{ paginate.pages }}</span>
+          {%- if paginate.next -%}<a class="r-bracket" href="{{ paginate.next.url }}">Next</a>{%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endpaginate -%}
+</section>
+
+{% schema %}
+{
+  "name": "AMOS ritual collection",
+  "class": "r-coll-section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Banner photo", "info": "Used when the collection has no image of its own." },
+    { "type": "select", "id": "position", "label": "Banner focus", "default": "50% 40%", "options": [
+      { "value": "50% 15%", "label": "Top" },
+      { "value": "50% 40%", "label": "Upper middle" },
+      { "value": "50% 60%", "label": "Middle" },
+      { "value": "50% 80%", "label": "Bottom" }
+    ] },
+    { "type": "text", "id": "kicker", "label": "Small line", "default": "Collection 01" },
+    { "type": "text", "id": "all_title", "label": "Title for all products", "default": "All products" },
+    { "type": "header", "content": "Photo tile in the grid" },
+    { "type": "image_picker", "id": "tile_image", "label": "Photo" },
+    { "type": "range", "id": "tile_after", "label": "Show after product", "min": 1, "max": 12, "step": 1, "default": 2 },
+    { "type": "text", "id": "tile_label", "label": "Small line", "default": "Made in Oslo" },
+    { "type": "text", "id": "tile_text", "label": "Text", "default": "Every piece starts on a sketchpad in Oslo." },
+    { "type": "text", "id": "tile_link_label", "label": "Link text", "default": "Our story" },
+    { "type": "url", "id": "tile_link", "label": "Link" },
+    { "type": "header", "content": "Empty collection" },
+    { "type": "text", "id": "empty_label", "label": "Small line", "default": "Coming soon" },
+    { "type": "text", "id": "empty_text", "label": "Text", "default": "This chapter is still being written. Follow us on Instagram for the first look." },
+    { "type": "header", "content": "Block collection" },
+    { "type": "text", "id": "block_kicker", "label": "Small line", "default": "Collection 02" },
+    { "type": "text", "id": "block_empty_text", "label": "Text while empty", "default": "The first Block pieces are still on the sketchpad. Help us choose which one gets made." },
+    { "type": "text", "id": "block_empty_link", "label": "Link to the vote while empty", "default": "Vote on the first drop" }
+  ]
+}
+{% endschema %}

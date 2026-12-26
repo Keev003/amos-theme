@@ -1,0 +1,103 @@
+{%- liquid
+  assign block_coll = section.settings.block_collection | default: collections['block']
+  assign board_coll = section.settings.boardroom_collection | default: collections['boardroom']
+  assign block_soon = true
+  if block_coll.products_count > 0
+    assign block_soon = false
+  endif
+  assign board_link = section.settings.link | default: board_coll.url | default: routes.all_products_collection_url
+  assign block_link = block_coll.url | default: routes.all_products_collection_url
+  assign shown = 0
+-%}
+<section class="r-hero" data-r-dark data-r-hero aria-roledescription="carousel" aria-label="{{ section.settings.heading_1 | escape }}">
+  {%- for block in section.blocks -%}
+    {%- comment -%} A photo that was deleted from Files is skipped, so there is never an empty slide {%- endcomment -%}
+    {%- if block.settings.image == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign pos_y = block.settings.position | split: ' ' | last -%}
+    <div class="r-hero__slide{% if shown == 0 %} is-on{% endif %}" data-world="{{ block.settings.world }}" style="--pos: {{ block.settings.position }}; --pos-m: {{ block.settings.mobile_x | default: '50%' }} {{ pos_y }};" {{ block.shopify_attributes }}>
+      {%- if shown == 0 -%}
+        {%- render 'amos-r-fill-img', image: block.settings.image, eager: true -%}
+      {%- else -%}
+        {%- render 'amos-r-fill-img', image: block.settings.image, eager: false -%}
+      {%- endif -%}
+    </div>
+    {%- assign shown = shown | plus: 1 -%}
+  {%- endfor -%}
+
+  {%- if shown > 1 -%}
+    <p class="r-hero__count"><span data-r-index>01</span></p>
+    <button type="button" class="r-hero__next" data-r-next>Next</button>
+    <span class="r-hero__bar" aria-hidden="true"><i></i></span>
+  {%- endif -%}
+
+  <div class="r-hero__foot">
+    {%- if section.settings.show_switch -%}
+      <div class="r-worlds" role="group" aria-label="Choose a collection">
+        <button type="button" data-r-world-set="boardroom" data-label="{{ section.settings.boardroom_label | escape }}" aria-pressed="true"><span class="r-worlds__no">( 01 )</span> {{ section.settings.boardroom_label | escape }}</button>
+        <button type="button" data-r-world-set="block" data-label="{{ section.settings.block_label | escape }}" aria-pressed="false"><span class="r-worlds__no">( 02 )</span> {{ section.settings.block_label | escape }}{% if block_soon %}<sup>Soon</sup>{% endif %}</button>
+      </div>
+    {%- endif -%}
+    <h2 class="r-hero__copy" style="color: inherit;">
+      <a href="{{ board_link }}" data-w="boardroom">
+        <span class="r-line" style="--i: 0;"><span>{{ section.settings.heading_1 | escape }}</span></span>
+        <span class="r-line is-dim" style="--i: 1;"><span>{{ section.settings.heading_2 | escape }}</span></span>
+        {%- if section.settings.heading_3 != blank -%}<span class="r-line is-dim" style="--i: 2;"><span>{{ section.settings.heading_3 | escape }}</span></span>{%- endif -%}
+      </a>
+      <a href="{{ block_link }}" data-w="block">
+        <span class="r-line" style="--i: 0;"><span>{% if block_soon %}{{ section.settings.block_soon_1 | escape }}{% else %}{{ section.settings.heading_1 | escape }}{% endif %}</span></span>
+        <span class="r-line is-dim" style="--i: 1;"><span>{{ section.settings.heading_2 | escape }}</span></span>
+        <span class="r-line is-dim" style="--i: 2;"><span>{{ section.settings.block_heading_3 | escape }}</span></span>
+      </a>
+    </h2>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "AMOS ritual hero",
+  "class": "r-hero-section",
+  "settings": [
+    { "type": "text", "id": "heading_1", "label": "First line", "default": "Shop now" },
+    { "type": "text", "id": "heading_2", "label": "Second line", "default": "Explore the" },
+    { "type": "text", "id": "heading_3", "label": "Third line, Boardroom", "default": "Boardroom collection" },
+    { "type": "url", "id": "link", "label": "Boardroom link" },
+    { "type": "header", "content": "Boardroom / Block switch" },
+    { "type": "checkbox", "id": "show_switch", "label": "Show the switch", "info": "Boardroom is always the default. Switching to Block turns the site green with cream text.", "default": true },
+    { "type": "collection", "id": "boardroom_collection", "label": "Boardroom collection" },
+    { "type": "collection", "id": "block_collection", "label": "Block collection" },
+    { "type": "text", "id": "boardroom_label", "label": "Boardroom button", "default": "Boardroom" },
+    { "type": "text", "id": "block_label", "label": "Block button", "default": "Block" },
+    { "type": "text", "id": "block_heading_3", "label": "Third line, Block", "default": "Block collection" },
+    { "type": "text", "id": "block_soon_1", "label": "First line while Block is empty", "default": "Coming soon" }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Photo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo", "info": "For sharp full-screen photos, upload them at least 3840 px wide (4K)." },
+        { "type": "select", "id": "world", "label": "Show in", "default": "boardroom", "info": "Block shows Boardroom photos until it has its own.", "options": [
+          { "value": "boardroom", "label": "Boardroom" },
+          { "value": "block", "label": "Block" },
+          { "value": "both", "label": "Both" }
+        ] },
+        { "type": "select", "id": "position", "label": "Focus", "default": "50% 30%", "options": [
+          { "value": "50% 15%", "label": "Top" },
+          { "value": "50% 30%", "label": "Upper middle" },
+          { "value": "50% 50%", "label": "Middle" },
+          { "value": "50% 75%", "label": "Bottom" }
+        ] },
+        { "type": "select", "id": "mobile_x", "label": "Focus on phones", "default": "50%", "info": "Phones show a narrow slice of wide photos. Move it toward the people.", "options": [
+          { "value": "25%", "label": "Left" },
+          { "value": "42%", "label": "A little left" },
+          { "value": "50%", "label": "Centre" },
+          { "value": "58%", "label": "A little right" },
+          { "value": "75%", "label": "Right" }
+        ] }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "AMOS ritual hero" }]
+}
+{% endschema %}

@@ -1,0 +1,125 @@
+/* Boardroom / Block.
+   Boardroom (default): cream base, green type, orange accents.
+   Block: green base, cream type, orange accents. */
+html[data-r-world="block"] {
+  --r-paper: 16, 75, 59;
+  --r-ink: 255, 252, 246;
+  --r-tint: 24, 90, 71;
+  --r-accent: 224, 138, 87;
+  --r-accent-soft: 224, 138, 87;
+  --amos-green: 16, 75, 59;
+  --amos-accent: 180, 82, 30;
+}
+html[data-r-world="block"] body { background: rgb(var(--r-paper)); }
+html[data-r-world="block"] .r-pdp__sticky,
+html[data-r-world="block"] .amos-buybar { background: rgb(var(--r-paper)); color: rgb(var(--r-ink)); }
+
+/* The whole site follows the chosen collection: every section, whatever colour scheme it was given in the editor,
+   is cream with green type in Boardroom and green with cream type in Block */
+html[data-r-world] body,
+html[data-r-world] body [class*="color-scheme-"],
+html[data-r-world] body .gradient {
+  --color-background: var(--r-paper);
+  --gradient-background: rgb(var(--r-paper));
+  --color-foreground: var(--r-ink);
+  --color-link: var(--r-ink);
+  --color-button: var(--r-ink);
+  --color-button-text: var(--r-paper);
+  --color-secondary-button: var(--r-paper);
+  --color-secondary-button-text: var(--r-ink);
+  --color-shadow: var(--r-ink);
+  --amos-ink: var(--r-ink);
+  --amos-page: var(--r-paper);
+  --amos-pop: var(--r-accent);
+}
+html[data-r-world] body [class*="color-scheme-"] { background-color: rgb(var(--r-paper)); color: rgb(var(--r-ink)); }
+html[data-r-world] body .rich-text__heading, html[data-r-world] body .rich-text__text { color: rgb(var(--r-ink)); }
+html body:has(.amos-story) [id$='__manifesto'] .rich-text__blocks::before { color: rgb(var(--r-accent)); }
+
+/* Our story in Block: the orange is a shade lighter so the numbers and small labels stay readable on green */
+html[data-r-world="block"] .amos-chapters,
+html[data-r-world="block"] .amos-pillars {
+  --amos-ink: 255, 252, 246;
+  --color-foreground: 255, 252, 246;
+  --amos-accent: 224, 138, 87;
+  --amos-pop: 224, 138, 87;
+  color: rgb(255, 252, 246);
+}
+html[data-r-world] .amos-chapters h2,
+html[data-r-world] .amos-pillars h2,
+html[data-r-world] .amos-chapters .amos-label,
+html[data-r-world] .amos-pillars .amos-label { color: rgb(var(--r-ink)); }
+
+/* No rolling hover on Menu, Cart, Subscribe or any other small button: the text stays still */
+.r-roll > span { transition: none !important; transform: none !important; }
+.r-roll > span::after { content: none !important; }
+
+/* Start-up screen in the main colour of the chosen world: cream with a green logo for Boardroom, green with a cream logo for Block */
+.r-loader { background: rgb(var(--r-paper)); color: rgb(var(--r-ink)); }
+.r-loader__bar { background: rgba(var(--r-ink), 0.12); }
+
+/* Menu numbers like ( 02 ) never break over two lines */
+.r-menu__no { white-space: nowrap; flex-shrink: 0; }
+
+/* Menu in the colours of the chosen collection, the same as its pages:
+   Boardroom cream with green type, Block green with cream type, orange accents in both */
+.r-menu { background: rgb(var(--r-paper)); color: rgb(var(--r-ink)); }
+.r-menu .r-menu__no { color: rgb(var(--r-accent)); }
+.r-menu .r-menu__word { background-image: linear-gradient(90deg, rgb(var(--r-accent)) 0 50%, rgb(var(--r-ink)) 50% 100%); }
+/* The tight letter spacing pushes the last letter past the word's edge, where the colour fill stops; a little room keeps P and Y whole */
+.r-menu .r-menu__word { padding-right: 0.1em; margin-right: -0.1em; }
+/* Each number sits level with the middle of its word's capitals instead of hanging off the baseline */
+.r-menu .r-menu__link { align-items: center; }
+.r-menu .r-menu__no { line-height: 1; transform: translateY(0.04em); }
+.r-menu .r-menu__foot { border-top-color: rgba(var(--r-ink), 0.2); }
+.r-menu .r-menu__foot a { transition: color 0.3s ease; }
+.r-menu .r-menu__foot a:hover { color: rgb(var(--r-accent)); }
+html.r-menu-open .r-head, html.r-menu-open .r-head.is-dark { color: rgb(var(--r-ink)); }
+.r-menu .r-menu__foot .r-worlds { border-color: rgba(var(--r-ink), 0.35); }
+.r-menu .r-menu__foot .r-worlds button { color: rgb(var(--r-ink)); }
+.r-menu .r-menu__foot .r-worlds button:hover { background: rgba(var(--r-ink), 0.08); }
+.r-menu .r-menu__foot .r-worlds button[aria-pressed="true"] { background: rgb(var(--r-ink)); color: rgb(var(--r-paper)); }
+.r-menu .r-menu__foot .r-worlds button:focus-visible { outline-color: rgb(var(--r-ink)); }
+.r-menu .r-menu__foot .r-worlds sup { color: rgb(var(--r-accent)); }
+.r-menu .r-menu__foot .r-worlds button[aria-pressed="true"] sup { color: rgb(224, 138, 87); }
+html[data-r-world="block"] .r-menu .r-menu__foot .r-worlds button[aria-pressed="true"] sup { color: rgb(180, 82, 30); }
+
+/* Design vote follows the page's world colours */
+.r-poll { background: rgb(var(--r-paper)); color: rgb(var(--r-ink)); }
+.r-poll h2, .r-poll p, .r-poll legend { color: inherit; }
+/* The chosen design keeps its true colours under a light tint */
+.r-poll .r-poll__veil { background: rgba(var(--r-poll-veil), 0.1); }
+
+/* Type over photos stays cream in both worlds */
+html[data-r-world="block"] .r-head.is-dark,
+html[data-r-world="block"] .r-hero,
+html[data-r-world="block"] .r-panel,
+html[data-r-world="block"] .r-coll__hero.has-image,
+html[data-r-world="block"] .r-coll__tile a { color: rgb(255, 252, 246); }
+html[data-r-world="block"] .r-hero__bar { background: rgba(255, 252, 246, 0.15); }
+html[data-r-world="block"].r-menu-open .r-head { color: rgb(var(--r-ink)); }
+
+/* The switch on the hero photo looks the same in both worlds */
+.r-hero__foot .r-worlds { border-color: rgba(255, 252, 246, 0.45); }
+.r-hero__foot .r-worlds button { color: rgb(255, 252, 246); }
+.r-hero__foot .r-worlds button:hover { background: rgba(255, 252, 246, 0.14); }
+.r-hero__foot .r-worlds button[aria-pressed="true"] { background: rgb(255, 252, 246); color: rgb(16, 75, 59); }
+.r-hero__foot .r-worlds sup { color: rgb(224, 138, 87); }
+.r-hero__foot .r-worlds button[aria-pressed="true"] sup { color: rgb(180, 82, 30); }
+
+/* Full-screen wipe in the colour of the world you are going to */
+.r-wipe--block { background: rgb(16, 75, 59); color: rgb(255, 252, 246); }
+.r-wipe--boardroom { background: rgb(255, 252, 246); color: rgb(16, 75, 59); }
+
+/* Products row while Block has nothing yet */
+.r-feat__soon { display: grid; justify-items: center; gap: clamp(2rem, 2.4vw, 3.2rem); padding: clamp(4rem, 6vw, 8rem) var(--r-pad) 0; text-align: center; }
+.r-feat__soon .r-label { margin: 0; color: rgb(var(--r-accent)); }
+.r-feat__soon-text { max-width: 60rem; margin: 0; font: 600 clamp(2.4rem, 3.2vw, 4.4rem)/1 var(--r-sans); letter-spacing: -0.02em; text-transform: uppercase; }
+.r-feat__soon button.r-bracket { padding: 1rem 0; border: 0; background: none; cursor: pointer; }
+
+/* Phones: each hero photo can aim at the people, not the centre */
+@media screen and (max-width: 749px) {
+  .r-hero__slide img { object-position: var(--pos-m, var(--pos, 50% 30%)); }
+  .r-feat__soon { padding-top: 2.4rem; }
+  .r-feat__soon-text { max-width: 30rem; }
+}

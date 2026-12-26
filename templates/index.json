@@ -1,0 +1,39 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "amos-r-hero",
+      "blocks": {
+        "s6": { "type": "slide", "settings": { "image": "shopify://shop_images/amos-lookbook-trio.jpg", "world": "boardroom", "position": "50% 30%", "mobile_x": "50%" } },
+        "s2": { "type": "slide", "settings": { "image": "shopify://shop_images/rugby-polo-pink-model-1.jpg", "world": "boardroom", "position": "50% 15%", "mobile_x": "50%" } },
+        "s3": { "type": "slide", "settings": { "image": "shopify://shop_images/rugby-polo-blue-model-2.jpg", "world": "boardroom", "position": "50% 15%", "mobile_x": "50%" } },
+        "s4": { "type": "slide", "settings": { "image": "shopify://shop_images/amos-bar-duo.jpg", "world": "boardroom", "position": "50% 15%", "mobile_x": "50%" } },
+        "s5": { "type": "slide", "settings": { "image": "shopify://shop_images/amos-street-blue.jpg", "world": "boardroom", "position": "50% 30%", "mobile_x": "50%" } }
+      },
+      "block_order": ["s6", "s2", "s3", "s4", "s5"],
+      "settings": { "heading_1": "Shop now", "heading_2": "Explore the", "heading_3": "Boardroom collection", "link": "shopify://collections/all" }
+    },
+    "intro": { "type": "amos-r-intro", "settings": { "text": "Born between two worlds. AMOS makes versatile pieces for people who move from the neighbourhood to the meeting room without changing who they are. Designed in Oslo, made to be worn everywhere." } },
+    "products": { "type": "amos-r-products", "settings": { "label": "Featured products", "limit": 8, "more_label": "View all products" } },
+    "panels": {
+      "type": "amos-r-panels",
+      "blocks": {
+        "p1": { "type": "panel", "settings": { "image": "shopify://shop_images/rugby-polo-both-hanger.jpg", "position": "50% 40%", "label": "Collection 01", "link_label": "Shop now", "link": "shopify://collections/all" } },
+        "p2": { "type": "panel", "settings": { "image": "shopify://shop_images/amos-bts-studio.jpg", "position": "50% 40%", "label": "Our story", "link_label": "Read more", "link": "shopify://pages/our-story" } },
+        "p3": { "type": "panel", "settings": { "image": "shopify://shop_images/THB05452.jpg", "position": "50% 40%", "label": "Community", "link_label": "Instagram", "link": "https://www.instagram.com/amosclothing.osl" } }
+      },
+      "block_order": ["p1", "p2", "p3"],
+      "settings": {}
+    },
+    "made": { "type": "amos-r-made", "settings": { "meta": "Designed in Oslo", "text": "Where we come from shapes how we dress. We design in Oslo for people who carry their roots with them, from the block to the boardroom. Made for us, by us." } }
+  },
+  "order": ["hero", "intro", "products", "panels", "made"]
+}

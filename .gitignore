@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Shopify CLI local state
+.shopify/
+
+# Tools and secrets
+node_modules/
+.env
+.env.*

@@ -1,0 +1,63 @@
+{%- liquid
+  assign coll = section.settings.collection | default: collections.all
+  assign block_coll = collections['block']
+  assign skip_id = product.id | default: 0
+-%}
+<section class="r-feat">
+  <div data-w="boardroom">
+    <h2 class="r-label">( {{ section.settings.label | escape }} )</h2>
+    <div class="r-feat__row">
+      {%- for product in coll.products limit: section.settings.limit -%}
+        {%- if product.id == skip_id -%}{%- continue -%}{%- endif -%}
+        {%- assign in_block = false -%}
+        {%- for c in product.collections -%}{%- if c.handle == 'block' -%}{%- assign in_block = true -%}{%- endif -%}{%- endfor -%}
+        {%- if in_block -%}{%- continue -%}{%- endif -%}
+        {%- render 'amos-r-card', product: product -%}
+      {%- endfor -%}
+    </div>
+    <div class="r-feat__more"><a class="r-bracket" href="{{ coll.url }}">{{ section.settings.more_label | escape }}</a></div>
+  </div>
+
+  <div data-w="block">
+    {%- if block_coll.products_count > 0 -%}
+      <h2 class="r-label">( {{ section.settings.block_label | escape }} )</h2>
+      <div class="r-feat__row">
+        {%- for product in block_coll.products limit: section.settings.limit -%}
+          {%- if product.id == skip_id -%}{%- continue -%}{%- endif -%}
+          {%- render 'amos-r-card', product: product -%}
+        {%- endfor -%}
+      </div>
+      <div class="r-feat__more"><a class="r-bracket" href="{{ block_coll.url }}">{{ section.settings.block_more_label | escape }}</a></div>
+    {%- else -%}
+      <div class="r-feat__soon">
+        <h2 class="r-label">( {{ section.settings.block_soon_label | escape }} )</h2>
+        <p class="r-feat__soon-text">{{ section.settings.block_soon_text | escape }}</p>
+        {%- if section.settings.block_vote_link != blank -%}
+          <a class="r-bracket" href="{{ block_coll.url }}#AmosPollSection">{{ section.settings.block_vote_link | escape }}</a>
+        {%- endif -%}
+        <button type="button" class="r-bracket" data-r-world-set="boardroom" data-label="Boardroom">{{ section.settings.block_soon_link | escape }}</button>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "AMOS ritual products",
+  "class": "r-feat-section",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Featured products" },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Empty shows all products. Products in the Block collection only show when Block is chosen." },
+    { "type": "range", "id": "limit", "label": "Products", "min": 2, "max": 12, "step": 1, "default": 8 },
+    { "type": "text", "id": "more_label", "label": "Link text", "default": "View all products" },
+    { "type": "header", "content": "When Block is chosen" },
+    { "type": "text", "id": "block_label", "label": "Label", "default": "Block collection" },
+    { "type": "text", "id": "block_more_label", "label": "Link text", "default": "View the Block collection" },
+    { "type": "text", "id": "block_soon_label", "label": "Label while Block is empty", "default": "Coming soon" },
+    { "type": "text", "id": "block_soon_text", "label": "Text while Block is empty", "default": "The first Block pieces are still on the sketchpad. Help us choose which one gets made." },
+    { "type": "text", "id": "block_vote_link", "label": "Vote link while Block is empty", "default": "Vote on the first drop", "info": "Opens the vote on the Block collection page. Empty hides it." },
+    { "type": "text", "id": "block_soon_link", "label": "Button while Block is empty", "default": "Shop Boardroom" }
+  ],
+  "presets": [{ "name": "AMOS ritual products" }]
+}
+{% endschema %}

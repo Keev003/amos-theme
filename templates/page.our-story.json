@@ -1,0 +1,45 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "story": {
+      "type": "amos-story",
+      "blocks": {
+        "chapter-who": {"type": "chapter", "settings": {"heading": "Who we are", "image": "shopify://shop_images/rugby-polo-pink-model-2.jpg", "caption": "Rugby Polo [Baby pink]", "text": "<p><strong>AMOS is a contemporary unisex wear brand built for people who move between worlds.</strong></p><p>We create elevated essentials that transition seamlessly from one environment to another. From neighbourhood to meeting room. From family gatherings to late nights in the city. From where you come from to where you’re going.</p><p>AMOS is not about escaping your roots. It is about carrying them with you. The brand exists for a generation that understands adaptation: people who have learned to navigate different social codes, expectations and environments without losing themselves in the process.</p>"}},
+        "chapter-why": {"type": "chapter", "settings": {"heading": "Why we exist", "image": "shopify://shop_images/rugby-polo-blue-model-2.jpg", "caption": "Rugby Polo [Baby blue]", "text": "<p>AMOS exists to challenge the idea that success requires distancing yourself from your background. We believe people should be able to enter any room without changing who they are.</p><p><strong>Our mission</strong><br>To create versatile clothing that allows ambitious people to move confidently between every part of their lives without sacrificing comfort, identity or authenticity.</p><p><strong>Our vision</strong><br>To become the defining Scandinavian lifestyle brand for a generation that grew up navigating multiple worlds. A brand that proves where you come from and where you’re going can coexist.</p>"}},
+        "pillar-adapt": {"type": "pillar", "settings": {"title": "Adaptability", "text": "<p>Life is fluid. One day can include multiple environments, social circles and expectations. AMOS designs for that reality.</p>"}},
+        "pillar-comfort": {"type": "pillar", "settings": {"title": "Comfort without compromise", "text": "<p>Comfort should not come at the expense of style. Style should not come at the expense of comfort. Every piece should deliver both.</p>"}},
+        "pillar-ambition": {"type": "pillar", "settings": {"title": "Authentic ambition", "text": "<p>We celebrate ambition without pretending everyone starts from the same place. Success is not about fitting into someone else’s mould. It is about creating your own.</p>"}},
+        "pillar-culture": {"type": "pillar", "settings": {"title": "Cultural navigation", "text": "<p>Many people grow up learning how to read different rooms, how to speak different languages socially, how to code-switch. AMOS recognises this experience and turns it into a strength rather than something to hide.</p>"}}
+      },
+      "block_order": ["chapter-who", "chapter-why", "pillar-adapt", "pillar-comfort", "pillar-ambition", "pillar-culture"],
+      "settings": {"title_start": "From the", "world_one": "block", "title_middle": "to the", "world_two": "boardroom", "world_one_text": "<p>Where you come from. The neighbourhood, the family table, the late nights in the city.</p><p>Comfort without looking casual.</p>", "world_two_text": "<p>Where you’re going. The meeting room, the dinners, the moments that matter.</p><p>Sophistication without looking corporate.</p>", "constant": "AMOS is built for both. Not as a costume. As continuity.", "hint": "Tap either word to switch worlds.", "world_one_bg": "#104b3b", "world_one_fg": "#fffcf6", "world_two_bg": "#fffcf6", "world_two_fg": "#104b3b", "pillars_heading": "What we stand for"}
+    },
+    "manifesto": {
+      "type": "rich-text",
+      "blocks": {
+        "text": {"type": "text", "settings": {"text": "<p>We know what it means to move between worlds. To learn different rules for different rooms. To adapt without losing yourself.</p><p>We know ambition. Not the polished version. The real version, built from long commutes, limited opportunities, and the expectation that you should settle for less.</p><p>AMOS was built for movement. For the meetings, the dinners, the celebrations, the moments that matter. For people who know where they come from and where they are going.</p>"}},
+        "heading": {"type": "heading", "settings": {"heading": "Success should never require a costume.", "heading_size": "h1"}}
+      },
+      "block_order": ["text", "heading"],
+      "settings": {"desktop_content_position": "center", "content_alignment": "center", "color_scheme": "scheme-2", "full_width": true, "padding_top": 100, "padding_bottom": 100}
+    },
+    "cta": {
+      "type": "rich-text",
+      "blocks": {
+        "heading": {"type": "heading", "settings": {"heading": "Wear it in every room", "heading_size": "h1"}},
+        "button": {"type": "button", "settings": {"button_label": "Shop the collection", "button_link": "shopify://collections/all", "button_style_secondary": false, "button_label_2": "", "button_link_2": "", "button_style_secondary_2": false}}
+      },
+      "block_order": ["heading", "button"],
+      "settings": {"desktop_content_position": "center", "content_alignment": "center", "color_scheme": "scheme-1", "full_width": false, "padding_top": 96, "padding_bottom": 96}
+    }
+  },
+  "order": ["story", "manifesto", "cta"]
+}

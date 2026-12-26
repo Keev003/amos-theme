@@ -1,0 +1,84 @@
+/* AMOS shop index: every piece gets a row of its own. A big photo, a second look, and a spec card you can buy from. */
+.amos-rows { --color-foreground: var(--amos-ink); --color-background: var(--amos-page); margin: 0; padding: 0; list-style: none; }
+.amos-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem var(--amos-gutter); padding: 1.2rem 0 6.4rem; border-top: 1px solid rgba(var(--amos-ink), 0.25); color: rgb(var(--amos-ink)); }
+.amos-row__bar { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 1.6rem; margin-bottom: 1.2rem; }
+.amos-row__bar .amos-label:nth-child(2) { flex: 1; }
+.amos-row__main, .amos-row__detail, .amos-row__thumb { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; background: rgba(var(--amos-ink), 0.06); }
+.amos-row__main img, .amos-row__detail img, .amos-row__thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; transition: transform 1.4s var(--amos-ease); }
+.amos-row__main:hover img, .amos-row__detail:hover img { transform: scale(1.035); }
+
+.amos-row__info { grid-column: 1 / -1; display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1.6rem; align-content: start; margin-top: 1.6rem; }
+.amos-row__thumb { grid-row: 1 / span 2; width: 9rem; }
+.amos-row__title { align-self: end; margin: 0; color: inherit; font-size: clamp(2.8rem, 2.5vw, 4.4rem); line-height: 0.9; letter-spacing: -0.045em; }
+.amos-row__title a { color: inherit; text-decoration: none; }
+.amos-row__title span { display: block; }
+.amos-row__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; }
+.amos-row__meta .amos-label { margin: 0; }
+.amos-row__price { margin: 0; padding: 0.6rem 1.1rem; border: 1px solid currentColor; font-family: var(--amos-sans); font-size: 1.5rem; font-weight: 600; letter-spacing: 0.02em; }
+.amos-row__intro, .amos-row__colours, .amos-row__form, .amos-row__more { grid-column: 1 / -1; }
+.amos-row__intro { max-width: 40ch; margin: 0; font-family: var(--amos-sans); font-size: 1.5rem; font-weight: 500; line-height: 1.45; }
+.amos-row__colours { margin: 0; }
+.amos-row__colours .amos-pdp-colours__dot { width: 3.8rem; height: 3.8rem; border-color: transparent; }
+.amos-row__colours .amos-pdp-colours__dot:hover { border-color: rgba(var(--amos-ink), 0.4); }
+.amos-row__colours .amos-pdp-colours__dot.is-current { border-color: rgb(var(--amos-ink)); }
+html body .amos-row .amos-row__form { padding: 0; }
+html body .amos-row .amos-cell__sizes { gap: 0.4rem; margin: 0 0 1rem; }
+html body .amos-row .amos-cell__sizes span { min-width: 5.2rem; height: 4.4rem; border: 1px solid rgba(var(--amos-ink), 0.35); background: transparent; color: rgb(var(--amos-ink)); box-shadow: none; font-family: var(--amos-sans); font-size: 1.2rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; transition: background-color 0.35s var(--amos-ease), color 0.35s ease, border-color 0.35s ease; }
+/* Hover only outlines a size that is not picked yet; a picked size stays filled, even under the pointer */
+html body .amos-row .amos-cell__sizes input:hover:enabled:not(:checked) + span { border-color: rgb(var(--amos-ink)); background: transparent; color: rgb(var(--amos-ink)); }
+html body .amos-row .amos-cell__sizes input:checked + span,
+html body .amos-row .amos-cell__sizes input:checked:hover + span { border-color: rgb(var(--amos-ink)); background: rgb(var(--amos-ink)); color: rgb(var(--amos-page)); box-shadow: none; }
+html body .amos-row .amos-cell__sizes input:focus-visible + span { outline: 2px solid rgb(var(--amos-ink)); outline-offset: 3px; }
+html body .amos-row .amos-cell__sizes input:focus:not(:focus-visible) + span { outline: none; }
+html body .amos-row .amos-cell__sizes input:disabled + span { border-color: rgba(var(--amos-ink), 0.2); color: rgba(var(--amos-ink), 0.5); text-decoration: line-through; }
+html body .amos-row .amos-row__add { display: flex; align-items: center; width: 100%; min-height: 5.2rem; padding: 0 1.8rem; border: 0; background-color: rgb(var(--amos-accent)); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 0v12M0 6h12' stroke='%23fffcf6' stroke-width='1.4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1.8rem center; background-size: 1.2rem; color: rgb(var(--amos-cream)); font-family: var(--amos-sans); font-size: 1.2rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: filter 0.3s ease, background-color 0.35s var(--amos-ease); }
+html body .amos-row .amos-row__add:hover:not(:disabled) { filter: brightness(0.92); }
+html body .amos-row .amos-row__add:disabled { background-color: transparent; background-image: none; box-shadow: inset 0 0 0 1px rgba(var(--amos-ink), 0.35); color: rgba(var(--amos-ink), 0.75); cursor: not-allowed; }
+.amos-row__more { justify-self: start; margin-top: 0.4rem; }
+
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .amos-row { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .amos-row__detail { align-self: end; }
+}
+@media screen and (min-width: 990px) {
+  .amos-row { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 0; padding-bottom: clamp(8rem, 9vw, 14rem); }
+  .amos-row__bar { margin-bottom: 2.4rem; }
+  .amos-row__main { grid-column: 1 / span 5; grid-row: 2; }
+  .amos-row__detail { grid-column: 6 / span 4; grid-row: 2; align-self: end; }
+  .amos-row__info { position: sticky; top: 2.4rem; grid-column: 10 / span 3; grid-row: 2; align-self: start; margin-top: 0; }
+  .amos-row--flip .amos-row__info { grid-column: 1 / span 3; }
+  .amos-row--flip .amos-row__detail { grid-column: 4 / span 4; }
+  .amos-row--flip .amos-row__main { grid-column: 8 / span 5; }
+}
+
+/* Motion: photos uncover and settle as the row arrives, the second look travels a little slower */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .amos-row__main, .amos-row__detail {
+      animation: amos-uncover var(--amos-ease) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .amos-row__main img, .amos-row__detail img {
+      animation: amos-settle-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+    .amos-row__bar, .amos-row__info {
+      animation: amos-lift var(--amos-ease) both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 70%;
+    }
+    @media screen and (min-width: 990px) {
+      .amos-row__detail {
+        --amos-drift: 4rem;
+        animation: amos-uncover var(--amos-ease) both, amos-drift linear both;
+        animation-timeline: view(), view();
+        animation-range: entry 0% entry 100%, cover 0% cover 100%;
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .amos-row__main:hover img, .amos-row__detail:hover img { transform: none; }
+}

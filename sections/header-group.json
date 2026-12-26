@@ -1,0 +1,32 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "amos-experience": { "type": "amos-experience", "settings": {} },
+    "ritual-header": {
+      "type": "amos-r-header",
+      "settings": {
+        "logo": "shopify://shop_images/LOGO_GREEN.png",
+        "menu": "main-menu",
+        "intro": true,
+        "intro_tag": "From the block to the boardroom",
+        "intro_image_1": "shopify://shop_images/amos-bts-studio.jpg",
+        "intro_image_2": "shopify://shop_images/rugby-polo-blue-model-2.jpg",
+        "intro_image_3": "shopify://shop_images/amos-bts-detail.jpg",
+        "intro_image_4": "shopify://shop_images/rugby-polo-pink-model-1.jpg",
+        "intro_image_5": "shopify://shop_images/amos-bar-duo.jpg",
+        "intro_image_6": "shopify://shop_images/amos-lookbook-trio.jpg"
+      }
+    }
+  },
+  "order": ["amos-experience", "ritual-header"]
+}

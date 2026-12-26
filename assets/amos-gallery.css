@@ -1,0 +1,14 @@
+/* One product photo at a time on desktop, with arrows. The frame keeps its height so nothing jumps. */
+.amos-gallery-arrow { display: none; }
+@media screen and (min-width: 750px) {
+  .product--thumbnail_slider [id^='GalleryViewer'] { display: block; position: relative; }
+  .product--thumbnail_slider .product__media-list { min-height: max(420px, calc(100vh - 310px)); align-items: center; margin-bottom: 1.2rem; }
+  .product--thumbnail_slider .product__media-list .product__media-item { width: 100%; max-width: 100%; }
+  .product--thumbnail_slider .amos-gallery-arrow { display: grid; place-items: center; position: absolute; z-index: 3; top: 50%; width: 4.8rem; height: 4.8rem; margin-top: -2.4rem; padding: 0; border: 1px solid rgba(var(--color-foreground), 0.25); background: rgb(var(--color-background)); color: rgb(var(--color-foreground)); cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+  .product--thumbnail_slider .product-media-container.constrain-height { --viewport-offset: 310px; --constrained-min-height: 420px; }
+  .amos-gallery-arrow--prev { left: 0; }
+  .amos-gallery-arrow--next { right: 0; }
+  .product--thumbnail_slider .amos-gallery-arrow:hover { background: rgb(var(--color-foreground)); color: rgb(var(--color-background)); }
+  .amos-gallery-arrow:focus-visible { outline: 2px solid rgb(var(--color-foreground)); outline-offset: 3px; }
+  .amos-gallery-arrow svg { width: 2rem; height: 2rem; }
+}

@@ -1,0 +1,26 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": { "type": "amos-r-product", "settings": {} },
+    "related": { "type": "amos-r-products", "settings": { "label": "You may also like", "limit": 8, "more_label": "View all products" } },
+    "lookbook": {
+      "type": "amos-r-panels",
+      "blocks": {
+        "p1": { "type": "panel", "settings": { "image": "shopify://shop_images/amos-lookbook-trio.jpg", "position": "50% 40%", "label": "Worn in Oslo", "link_label": "Shop the collection", "link": "shopify://collections/all" } },
+        "p2": { "type": "panel", "settings": { "image": "shopify://shop_images/amos-bts-detail.jpg", "position": "50% 40%", "label": "The details", "link_label": "Our story", "link": "shopify://pages/our-story" } }
+      },
+      "block_order": ["p1", "p2"],
+      "settings": {}
+    },
+    "made": { "type": "amos-r-made", "settings": { "meta": "Designed in Oslo", "text": "Where we come from shapes how we dress. We design in Oslo for people who carry their roots with them, from the block to the boardroom. Made for us, by us." } }
+  },
+  "order": ["main", "related", "lookbook", "made"]
+}

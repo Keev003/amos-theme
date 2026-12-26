@@ -1,0 +1,36 @@
+{%- comment -%} Sample cells, only rendered in the theme editor while no products are active {%- endcomment -%}
+{%- assign colours = 'pink,blue' | split: ',' -%}
+{%- for colour in colours -%}
+  {%- liquid
+    if colour == 'pink'
+      assign front = images['rugby-polo-pink-model-3.jpg']
+    else
+      assign front = images['rugby-polo-blue-model-1.jpg']
+    endif
+    assign hover_name = 'rugby-polo-' | append: colour | append: '-model-2.jpg'
+    assign hover = images[hover_name]
+  -%}
+  <li class="amos-cell">
+    <span class="amos-cell__media">
+      {{ front | image_url: width: 1200 | image_tag: loading: 'eager' }}
+      {{ hover | image_url: width: 1200 | image_tag: loading: 'eager' }}
+    </span>
+    <div class="amos-cell__body">
+      <h3 class="amos-cell__title"><a href="{{ routes.root_url }}products/rugby-polo-baby-{{ colour }}">Rugby Polo - Baby {{ colour }}</a></h3>
+      <p class="amos-cell__price">450 kr</p>
+    </div>
+    <div class="amos-cell__panel">
+      <div class="amos-cell__clip">
+        <form class="amos-cell__form" onsubmit="event.preventDefault(); event.stopPropagation();">
+          <fieldset class="amos-cell__sizes">
+            <legend class="visually-hidden">Size</legend>
+            <label><input type="radio" name="demo" value="S"><span>S</span></label>
+            <label><input type="radio" name="demo" value="M"><span>M</span></label>
+            <label><input type="radio" name="demo" value="L"><span>L</span></label>
+          </fieldset>
+          <button class="amos-cell__add" type="submit" disabled data-add="Add to cart">Select size</button>
+        </form>
+      </div>
+    </div>
+  </li>
+{%- endfor -%}

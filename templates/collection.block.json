@@ -1,0 +1,74 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "amos-r-collection",
+      "settings": {
+        "image": "shopify://shop_images/amos-lookbook-trio.jpg",
+        "position": "50% 40%",
+        "kicker": "Collection 02",
+        "all_title": "All products",
+        "tile_image": "shopify://shop_images/amos-bts-studio.jpg",
+        "tile_after": 2,
+        "tile_label": "Made in Oslo",
+        "tile_text": "Every piece starts on a sketchpad in Oslo.",
+        "tile_link_label": "Our story",
+        "tile_link": "shopify://pages/our-story",
+        "empty_label": "Coming soon",
+        "empty_text": "The first Block pieces are still on the sketchpad. Help us choose which one gets made."
+      }
+    },
+    "poll": {
+      "type": "amos-r-poll",
+      "blocks": {
+        "d1": {
+          "type": "design",
+          "settings": {
+            "image": "shopify://shop_images/amos-vote-more-than-enough.jpg",
+            "name": "More than enough",
+            "slug": "more-than-enough",
+            "note": "Black zip hoodie and joggers, pink script down the leg."
+          }
+        },
+        "d2": {
+          "type": "design",
+          "settings": {
+            "image": "shopify://shop_images/amos-vote-washed-amos.jpg",
+            "name": "Washed AMOS",
+            "slug": "washed-amos",
+            "note": "Faded brown-black hoodie, layered tee and wide trousers."
+          }
+        }
+      },
+      "block_order": [
+        "d1",
+        "d2"
+      ],
+      "settings": {
+        "open": true,
+        "poll_id": "block-01",
+        "alt_link": "https://www.instagram.com/amosclothing.osl"
+      }
+    },
+    "made": {
+      "type": "amos-r-made",
+      "settings": {
+        "meta": "Designed in Oslo",
+        "text": "Where we come from shapes how we dress. We design in Oslo for people who carry their roots with them, from the block to the boardroom. Made for us, by us."
+      }
+    }
+  },
+  "order": [
+    "main",
+    "poll",
+    "made"
+  ]
+}

@@ -1,0 +1,84 @@
+{%- liquid
+  assign left = section.settings.image_left
+  assign right = section.settings.image_right
+  assign n = 0
+-%}
+<div class='amos-hero{% if left == blank or right == blank %} amos-hero--single{% endif %}'>
+  <div class='amos-hero__media'>
+    {%- for image in (1..2) -%}
+      {%- liquid
+        if forloop.first
+          assign img = left
+          assign caption = section.settings.caption_left
+          assign frame_link = section.settings.link_left
+        else
+          assign img = right
+          assign caption = section.settings.caption_right
+          assign frame_link = section.settings.link_right
+        endif
+      -%}
+      {%- if img != blank -%}
+        {%- assign n = n | plus: 1 -%}
+        <figure class='amos-hero__frame'>
+          {{ img | image_url: width: 2000 | image_tag: widths: '600,900,1200,1600,2000', sizes: '(min-width: 750px) 50vw, 100vw', loading: 'eager', fetchpriority: 'high', class: 'amos-hero__img' }}
+          {%- if caption != blank -%}
+            <figcaption class='amos-hero__caption'><span class='amos-aside'>( {% if section.settings.chapter_number != blank %}{{ section.settings.chapter_number | escape }}{% else %}0{{ n }}{% endif %} )</span><span class='amos-label'>{{ caption | escape }}</span></figcaption>
+          {%- endif -%}
+          {%- if frame_link != blank -%}
+            <a class='amos-hero__link' href='{{ frame_link }}' aria-label='{{ caption | default: section.settings.link_label | escape }}'><span class='amos-label'>{{ section.settings.link_label | escape }} <span aria-hidden='true'>&rarr;</span></span></a>
+          {%- endif -%}
+        </figure>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  <div class='amos-hero__bottom'>
+    <h1 class='amos-hero__title'>{{ section.settings.heading | escape | replace: ' / ', '<br>' }}</h1>
+    <div class='amos-hero__aside'>
+      {%- if section.settings.chapter != blank -%}
+        <p class='amos-hero__chapter'>{%- if section.settings.chapter_number != blank -%}<span class='amos-aside'>( {{ section.settings.chapter_number | escape }} )</span> {% endif -%}<span class='amos-label'>{{ section.settings.chapter | escape }}</span></p>
+      {%- endif -%}
+      {%- if section.settings.subheading != blank -%}<p class='amos-label'>{{ section.settings.subheading | escape }}</p>{%- endif -%}
+      {%- if section.settings.button_label != blank -%}<a class='amos-arrow-link' href='{{ section.settings.link | default: routes.all_products_collection_url }}'>{{ section.settings.button_label | escape }} <span aria-hidden='true'>&rarr;</span></a>{%- endif -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Each photo opens its piece: the link label slides in on hover and the photo leans in */
+  .amos-hero__frame { position: relative; }
+  .amos-hero__link { position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-start; justify-content: flex-end; padding: clamp(1.6rem, 2vw, 2.8rem); color: rgb(var(--amos-cream)); text-decoration: none; }
+  .amos-hero__link > .amos-label { opacity: 0; transform: translateY(-0.8rem); transition: opacity 0.5s var(--amos-ease), transform 0.55s var(--amos-ease); }
+  .amos-hero__frame:hover .amos-hero__link > .amos-label, .amos-hero__link:focus-visible > .amos-label { opacity: 1; transform: none; }
+  .amos-hero__img { transition: transform 1.6s var(--amos-ease); }
+  .amos-hero__frame:hover .amos-hero__img { transform: scale(1.025); }
+  .amos-hero__caption { z-index: 2; pointer-events: none; }
+  .amos-hero__bottom { z-index: 2; pointer-events: none; }
+  .amos-hero__bottom a { pointer-events: auto; }
+  .amos-hero__chapter { display: flex; align-items: baseline; gap: 0.6rem; margin: 0 0 0.4rem; }
+  @media (hover: none) { .amos-hero__link > .amos-label { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .amos-hero__img, .amos-hero__link > .amos-label { transition: none; } .amos-hero__frame:hover .amos-hero__img { transform: none; } }
+</style>
+
+{% schema %}
+{
+  "name": "AMOS hero",
+  "tag": "section",
+  "class": "section amos-hero-section",
+  "settings": [
+    { "type": "image_picker", "id": "image_left", "label": "Left image" },
+    { "type": "text", "id": "caption_left", "label": "Left caption", "default": "Rugby Polo [Baby pink]" },
+    { "type": "url", "id": "link_left", "label": "Left image link" },
+    { "type": "image_picker", "id": "image_right", "label": "Right image" },
+    { "type": "text", "id": "caption_right", "label": "Right caption", "default": "Rugby Polo [Baby blue]" },
+    { "type": "url", "id": "link_right", "label": "Right image link" },
+    { "type": "text", "id": "link_label", "label": "Image link text", "default": "View the piece" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Type ' / ' (with spaces) to break the line.", "default": "From the block / to the boardroom" },
+    { "type": "text", "id": "chapter_number", "label": "Collection number", "info": "Also shown in brackets on both photos. Leave empty to number the photos 01 and 02 instead.", "default": "02" },
+    { "type": "text", "id": "chapter", "label": "Collection name", "default": "The Boardroom" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Elevated essentials, designed in Oslo." },
+    { "type": "text", "id": "button_label", "label": "Link label", "default": "Shop now" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "presets": [{ "name": "AMOS hero" }]
+}
+{% endschema %}

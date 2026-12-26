@@ -1,0 +1,20 @@
+/* AMOS palette, 60-30-10: cream is the ground (60), green the structure (30),
+   burnt orange the accent (10), kept to buttons and focal moments only. */
+:root { --amos-cream: 255, 252, 246; --amos-green: 16, 75, 59; --amos-accent: 180, 82, 30; }
+
+/* Loading line and menu underline */
+html .amos-loadbar { background: rgb(var(--amos-accent)); }
+html .header__menu-item span { background-image: linear-gradient(rgb(var(--amos-accent)), rgb(var(--amos-accent))); background-size: 0 2px; }
+html .header__menu-item:hover span, html .header__active-menu-item { background-size: 100% 2px; }
+
+/* Product cells and the bundle: the buy button is the focal point */
+html .amos-cell .amos-cell__add:enabled,
+html .amos-bundle .amos-bundle__add:enabled { background: rgb(var(--amos-accent)); border-color: rgb(var(--amos-accent)); color: rgb(var(--amos-cream)); }
+html .amos-cell .amos-cell__add:hover:enabled,
+html .amos-bundle .amos-bundle__add:hover:enabled { filter: brightness(0.92); }
+html .amos-bundle .amos-bundle__save { background: rgb(var(--amos-accent)); color: rgb(var(--amos-cream)); }
+html .amos-bundle .amos-bundle__head input { accent-color: rgb(var(--amos-accent)); }
+
+/* The world you are in is underlined in the accent */
+html .amos-shop__word[aria-pressed='true'],
+html .amos-worlds__word[aria-pressed='true'] { text-decoration-color: rgb(var(--amos-accent)); }

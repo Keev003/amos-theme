@@ -1,0 +1,361 @@
+{%- liquid
+  assign chapters = section.blocks | where: 'type', 'chapter'
+  assign pillars = section.blocks | where: 'type', 'pillar'
+  assign a_light = section.settings.world_one_bg | color_brightness
+  assign b_light = section.settings.world_two_bg | color_brightness
+-%}
+
+<style>
+  #AmosStory-{{ section.id }} {
+    --amos-a-bg: {{ section.settings.world_one_bg }};
+    --amos-a-fg: {{ section.settings.world_one_fg }};
+    --amos-b-bg: {{ section.settings.world_two_bg }};
+    --amos-b-fg: {{ section.settings.world_two_fg }};
+    /* The orange is a shade lighter on a dark world, so the numbers stay readable */
+    --amos-a-pop: {% if a_light < 128 %}224, 138, 87{% else %}var(--amos-accent){% endif %};
+    --amos-b-pop: {% if b_light < 128 %}224, 138, 87{% else %}var(--amos-accent){% endif %};
+  }
+</style>
+
+<div class="amos-story" id="AmosStory-{{ section.id }}" data-amos-story>
+  <div class="amos-worlds" data-world="one">
+    <div class="amos-worlds__inner amos-wide">
+      <div class="amos-worlds__meta">
+        <p class="amos-aside amos-worlds__count" aria-hidden="true">( <span data-world-count>01</span> / 02 )</p>
+        <p class="amos-label amos-worlds__crumb">Amos / {{ section.settings.label | default: 'Our story' | escape }}</p>
+        {%- if section.settings.meta != blank -%}<p class="amos-label amos-worlds__where">{{ section.settings.meta | escape }}</p>{%- endif -%}
+      </div>
+
+      <h1 class="amos-worlds__title">
+        {{ section.settings.title_start }}
+        <button type="button" class="amos-worlds__word" data-world-to="one" aria-pressed="true">
+          {{- section.settings.world_one -}}
+        </button>
+        {{ section.settings.title_middle }}
+        <button type="button" class="amos-worlds__word" data-world-to="two" aria-pressed="false">
+          {{- section.settings.world_two -}}
+        </button>
+      </h1>
+
+      <div class="amos-worlds__foot">
+        <div class="amos-worlds__copy" aria-live="polite">
+          <div class="amos-worlds__panel is-active" data-panel="one">
+            <p class="amos-aside amos-worlds__panel-label">( 01 ) {{ section.settings.world_one | escape }}</p>
+            {{ section.settings.world_one_text }}
+          </div>
+          <div class="amos-worlds__panel" data-panel="two" aria-hidden="true" inert>
+            <p class="amos-aside amos-worlds__panel-label">( 02 ) {{ section.settings.world_two | escape }}</p>
+            {{ section.settings.world_two_text }}
+          </div>
+        </div>
+        <div class="amos-worlds__side">
+          {%- if section.settings.constant != blank -%}
+            <p class="amos-worlds__constant">{{ section.settings.constant }}</p>
+          {%- endif -%}
+          {%- if section.settings.hint != blank -%}
+            <p class="amos-label amos-worlds__hint">{{ section.settings.hint }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- if chapters.size > 0 -%}
+    <div class="amos-chapters amos-wide">
+      {%- for block in chapters -%}
+        <article class="amos-chapter{% if block.settings.image != blank %} amos-chapter--image{% endif %}{% cycle '', ' amos-chapter--flip' %}" {{ block.shopify_attributes }}>
+          <div class="amos-chapter__bar">
+            <p class="amos-aside">( 0{{ forloop.index }} )</p>
+            <p class="amos-label">{{ block.settings.heading | escape }}</p>
+            <p class="amos-label">Chapter 0{{ forloop.index }} / 0{{ chapters.size }}</p>
+          </div>
+          <div class="amos-chapter__side">
+            <h2 class="amos-chapter__heading">{{ block.settings.heading }}</h2>
+          </div>
+          <div class="amos-chapter__body rte">{{ block.settings.text }}</div>
+          {%- if block.settings.image != blank -%}
+            <figure class="amos-chapter__media">
+              <div class="amos-chapter__frame">
+                {{
+                  block.settings.image
+                  | image_url: width: 1400
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '480, 720, 960, 1200, 1400',
+                    sizes: '(min-width: 990px) 30vw, (min-width: 750px) 45vw, 100vw',
+                    alt: block.settings.image.alt
+                }}
+              </div>
+              {%- if block.settings.caption != blank -%}
+                <figcaption><span class="amos-aside">( 0{{ forloop.index }} )</span> <span class="amos-label">{{ block.settings.caption | escape }}</span></figcaption>
+              {%- endif -%}
+            </figure>
+          {%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  {%- if pillars.size > 0 -%}
+    {%- assign values_no = chapters.size | plus: 1 -%}
+    <div class="amos-pillars amos-wide">
+      <div class="amos-chapter__bar amos-pillars__bar">
+        <p class="amos-aside">( 0{{ values_no }} )</p>
+        <p class="amos-label">Values</p>
+        <p class="amos-label">0{{ pillars.size }} values</p>
+      </div>
+      <div class="amos-pillars__head">
+        <h2 class="amos-pillars__heading">{{ section.settings.pillars_heading }}</h2>
+      </div>
+      <ul class="amos-pillars__list" role="list">
+        {%- for block in pillars -%}
+          <li class="amos-pillar{% if forloop.first %} is-open{% endif %}" {{ block.shopify_attributes }}>
+            <h3 class="amos-pillar__title">
+              <button
+                type="button"
+                class="amos-pillar__toggle"
+                aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+                aria-controls="Pillar-{{ block.id }}"
+              >
+                <span class="amos-pillar__no amos-aside" aria-hidden="true">( 0{{ forloop.index }} )</span>
+                <span class="amos-pillar__name">{{ block.settings.title }}</span>
+                <span class="amos-pillar__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="amos-pillar__panel" id="Pillar-{{ block.id }}" {% unless forloop.first %}inert{% endunless %}>
+              <div class="amos-pillar__inner rte">{{ block.settings.text }}</div>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+</div>
+
+<style>
+  /* Two worlds: the page opens on the brand line, set huge, and the words switch the world */
+  .amos-worlds { --amos-pop: var(--amos-a-pop); background: var(--amos-a-bg); color: var(--amos-a-fg); transition: background-color 0.7s var(--amos-ease), color 0.7s var(--amos-ease); }
+  .amos-worlds[data-world='two'] { --amos-pop: var(--amos-b-pop); background: var(--amos-b-bg); color: var(--amos-b-fg); }
+  .amos-worlds .amos-aside { color: rgb(var(--amos-pop)); transition: color 0.7s var(--amos-ease); }
+  .amos-worlds__inner { display: grid; grid-template-rows: auto 1fr auto; gap: 4rem; min-height: calc(100svh - 16rem); padding-top: var(--amos-gutter); padding-bottom: clamp(3.2rem, 4vw, 5.6rem); }
+  .amos-worlds__meta { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: baseline; gap: 1.6rem var(--amos-gutter); padding-bottom: 1.2rem; border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+  .amos-worlds__meta p { margin: 0; }
+  .amos-worlds__count { grid-column: 1 / span 3; }
+  .amos-worlds__crumb { grid-column: 4 / span 5; }
+  .amos-worlds__where { grid-column: 9 / -1; text-align: right; }
+  .amos-worlds__title { align-self: center; margin: 0; color: inherit; font-family: var(--amos-sans); font-size: clamp(5.2rem, 8vw, 13rem); font-weight: 600; line-height: 0.86; letter-spacing: -0.055em; text-transform: uppercase; }
+  .amos-worlds__word { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; opacity: 0.35; transition: opacity 0.4s ease; }
+  .amos-worlds__word:hover { opacity: 0.7; }
+  .amos-worlds__word[aria-pressed='true'] { opacity: 1; cursor: default; }
+  .amos-worlds__word:focus { outline: none; box-shadow: none; }
+  .amos-worlds__word:focus-visible { outline: 1px dashed currentColor; outline-offset: 0.6rem; }
+  .amos-worlds__foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3.2rem var(--amos-gutter); align-items: end; }
+  .amos-worlds__copy { display: grid; grid-column: 1 / span 6; }
+  .amos-worlds__panel { grid-area: 1 / 1; font-family: var(--amos-sans); font-size: clamp(1.9rem, 1.8vw, 2.6rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; opacity: 0; transform: translateY(1rem); visibility: hidden; transition: opacity 0.5s ease, transform 0.5s var(--amos-ease), visibility 0s linear 0.5s; }
+  .amos-worlds__panel.is-active { opacity: 1; transform: none; visibility: visible; transition-delay: 0.15s, 0.15s, 0s; }
+  .amos-worlds__panel p { margin: 0 0 0.8em; }
+  .amos-worlds__panel p:last-child { margin-bottom: 0; }
+  .amos-worlds__panel .amos-worlds__panel-label { margin-bottom: 1.2rem; font-size: 1.8rem; letter-spacing: 0.02em; text-transform: uppercase; }
+  .amos-worlds__side { display: grid; grid-column: 8 / -1; justify-items: end; gap: 1.6rem; text-align: right; }
+  .amos-worlds__constant { max-width: 30ch; margin: 0; font-family: var(--amos-serif); font-size: clamp(1.9rem, 1.8vw, 2.4rem); font-style: italic; font-weight: 500; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; }
+  .amos-worlds__hint { margin: 0; opacity: 0.75; }
+
+  /* Chapters: the same row as the shop. A numbered bar, a sticky heading, the text, and a photo that swaps sides */
+  .amos-chapters { padding-top: clamp(6.4rem, 9vw, 12.8rem); padding-bottom: 3.2rem; }
+  .amos-chapter { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2.4rem var(--amos-gutter); padding: 1.2rem 0 clamp(6.4rem, 8vw, 11.2rem); border-top: 1px solid rgba(var(--amos-ink), 0.25); }
+  .amos-chapter__bar { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 1.6rem; margin: 0 0 clamp(1.6rem, 2vw, 3.2rem); }
+  .amos-chapter__bar p { margin: 0; }
+  .amos-chapter__bar .amos-label:nth-child(2) { flex: 1; }
+  .amos-chapter__side { grid-column: 1 / span 5; display: grid; align-content: start; }
+  .amos-chapter__heading { margin: 0; font-size: clamp(3.6rem, 4.6vw, 7.2rem); line-height: 0.88; letter-spacing: -0.045em; }
+  .amos-chapter__body { grid-column: 7 / -1; max-width: 60ch; color: rgb(var(--amos-ink)); font-size: 1.7rem; line-height: 1.65; }
+  .amos-chapter__body p:first-child { margin-top: 0; }
+  .amos-chapter__body p:first-child strong { display: block; font-family: var(--amos-sans); font-size: clamp(2.2rem, 2.2vw, 3rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; }
+  .amos-chapter__body strong { font-weight: 600; color: rgb(var(--amos-ink)); }
+  .amos-chapter__body p:not(:first-child) strong { display: inline-block; margin-bottom: 0.2rem; color: rgb(var(--amos-accent)); font-size: 1.2rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .amos-chapter__media { margin: 0; }
+  .amos-chapter__frame { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: rgba(var(--amos-ink), 0.06); }
+  .amos-chapter__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transition: transform 1.4s var(--amos-ease); }
+  .amos-chapter__media:hover img { transform: scale(1.035); }
+  .amos-chapter__media figcaption { display: flex; align-items: baseline; gap: 1rem; margin-top: 1rem; }
+
+  @media screen and (min-width: 750px) {
+    .amos-chapter--image .amos-chapter__side { grid-column: 1 / span 4; }
+    .amos-chapter--image .amos-chapter__body { grid-column: 5 / span 4; }
+    .amos-chapter--image .amos-chapter__media { grid-column: 9 / -1; grid-row: 2 / span 2; }
+    .amos-chapter--image .amos-chapter__body { grid-row: 2; }
+    .amos-chapter--image.amos-chapter--flip .amos-chapter__media { grid-column: 1 / span 4; }
+    .amos-chapter--image.amos-chapter--flip .amos-chapter__side { grid-column: 5 / span 4; grid-row: 2; }
+    .amos-chapter--image.amos-chapter--flip .amos-chapter__body { grid-column: 9 / -1; }
+  }
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .amos-chapter--image .amos-chapter__side { grid-column: 1 / span 7; }
+    .amos-chapter--image .amos-chapter__body { grid-column: 1 / span 7; grid-row: 3; }
+    .amos-chapter--image .amos-chapter__media { grid-column: 8 / -1; }
+    .amos-chapter--image.amos-chapter--flip .amos-chapter__media { grid-column: 1 / span 5; }
+    .amos-chapter--image.amos-chapter--flip .amos-chapter__side,
+    .amos-chapter--image.amos-chapter--flip .amos-chapter__body { grid-column: 6 / -1; }
+  }
+  @media screen and (min-width: 990px) {
+    .amos-chapter__side { position: sticky; top: 12rem; align-self: start; }
+    .amos-chapter--image .amos-chapter__media { position: sticky; top: 12rem; align-self: start; }
+  }
+  @media screen and (max-width: 749px) {
+    .amos-chapter__side, .amos-chapter__body, .amos-chapter__media { grid-column: 1 / -1; }
+    .amos-chapter__bar .amos-label:last-child { display: none; }
+  }
+
+  /* Values: a numbered index that opens one at a time */
+  .amos-pillars { padding-top: 0; padding-bottom: clamp(6.4rem, 9vw, 12.8rem); }
+  .amos-pillars__bar { padding-top: 1.2rem; border-top: 1px solid rgba(var(--amos-ink), 0.25); }
+  .amos-pillars__head { display: grid; gap: 1.6rem; margin-bottom: 4rem; }
+  .amos-pillars__heading { margin: 0; font-size: clamp(4rem, 6.4vw, 10.4rem); line-height: 0.86; letter-spacing: -0.05em; }
+  .amos-pillars__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(var(--amos-ink), 0.25); }
+  .amos-pillar { border-bottom: 1px solid rgba(var(--amos-ink), 0.25); }
+  .amos-pillar__title { margin: 0; }
+  .amos-pillar__toggle { display: grid; grid-template-columns: 8rem minmax(0, 1fr) auto; align-items: center; gap: 1.6rem; width: 100%; padding: 2.4rem 0; border: 0; background: none; color: rgb(var(--amos-ink)); text-align: left; cursor: pointer; }
+  .amos-pillar__no { font-size: 2rem; }
+  .amos-pillar__name { font-family: var(--amos-sans); font-size: clamp(2.6rem, 3.6vw, 5.2rem); font-weight: 600; line-height: 0.95; letter-spacing: -0.04em; text-transform: uppercase; transition: transform 0.45s var(--amos-ease), color 0.4s ease; }
+  .amos-pillar__toggle:hover .amos-pillar__name, .amos-pillar.is-open .amos-pillar__name { transform: translateX(1.2rem); }
+  .amos-pillar__toggle:hover .amos-pillar__name { color: rgb(var(--amos-accent)); }
+  .amos-pillar__toggle:focus-visible { outline: 2px solid rgb(var(--amos-ink)); outline-offset: 0.4rem; box-shadow: none; }
+  .amos-pillar__icon { position: relative; width: 2.4rem; height: 2.4rem; transition: transform 0.45s var(--amos-ease); }
+  .amos-pillar__icon::before, .amos-pillar__icon::after { content: ''; position: absolute; inset: 50% 0 auto; height: 2px; background: currentColor; }
+  .amos-pillar__icon::after { transform: rotate(90deg); transition: transform 0.45s var(--amos-ease); }
+  .amos-pillar.is-open .amos-pillar__icon { transform: rotate(180deg); color: rgb(var(--amos-accent)); }
+  .amos-pillar.is-open .amos-pillar__icon::after { transform: rotate(0deg); }
+  .amos-pillar__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s var(--amos-ease); }
+  .amos-pillar.is-open .amos-pillar__panel { grid-template-rows: 1fr; }
+  .amos-pillar__inner { min-height: 0; max-width: 56ch; overflow: hidden; padding-left: calc(8rem + 1.6rem + 1.2rem); color: rgb(var(--amos-ink)); font-size: 1.7rem; line-height: 1.65; opacity: 0; transition: opacity 0.4s ease; }
+  .amos-pillar.is-open .amos-pillar__inner { opacity: 1; transition-delay: 0.15s; }
+  .amos-pillar__inner > :first-child { margin-top: 0; }
+  .amos-pillar__inner > :last-child { margin-bottom: 0; padding-bottom: 3.2rem; }
+
+  /* The long manifesto text on this page reads as body copy, not as a caption */
+  body:has(.amos-story) [id$='__manifesto'] .rich-text__text { max-width: 46ch; margin-inline: auto; font-family: var(--amos-sans); font-size: clamp(1.8rem, 1.7vw, 2.4rem); font-style: normal; font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; text-transform: none; }
+  body:has(.amos-story) [id$='__manifesto'] .rich-text__blocks::before { content: '( Manifesto )'; display: block; margin-bottom: 3.2rem; color: rgb(224, 138, 87); font-family: var(--amos-serif); font-size: 1.9rem; font-style: italic; letter-spacing: 0.02em; text-transform: uppercase; }
+  body:has(.amos-story) [id$='__cta'] .rich-text__blocks::before { content: '( Shop )'; display: block; margin-bottom: 2.4rem; color: rgb(var(--amos-accent)); font-family: var(--amos-serif); font-size: 1.9rem; font-style: italic; letter-spacing: 0.02em; text-transform: uppercase; }
+  body:has(.amos-story) [id$='__cta'] .button:not(.button--secondary) { --color-button: var(--amos-accent); --color-button-text: var(--amos-cream); background-color: rgb(var(--amos-accent)); color: rgb(var(--amos-cream)); }
+
+  /* Motion: chapter photos uncover and settle like the shop rows */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .amos-chapter__frame { animation: amos-uncover var(--amos-ease) both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+      .amos-chapter__frame img { animation: amos-settle-in linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+      .amos-pillar { animation: amos-lift var(--amos-ease) both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .amos-worlds__inner { min-height: calc(100svh - 15rem); gap: 3.2rem; }
+    .amos-worlds__meta { grid-template-columns: auto 1fr; }
+    .amos-worlds__count { grid-column: 1; }
+    .amos-worlds__crumb { grid-column: 2; text-align: right; }
+    .amos-worlds__where { display: none; }
+    .amos-worlds__title { font-size: clamp(4.4rem, 14vw, 7.2rem); }
+    .amos-worlds__copy, .amos-worlds__side { grid-column: 1 / -1; }
+    .amos-worlds__side { justify-items: start; text-align: left; }
+    .amos-pillar__toggle { grid-template-columns: 5.6rem minmax(0, 1fr) auto; gap: 1.2rem; }
+    .amos-pillar__no { font-size: 1.6rem; }
+    .amos-pillar__inner { padding-left: 6.8rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .amos-worlds, .amos-worlds .amos-aside, .amos-worlds__panel, .amos-pillar__name, .amos-pillar__icon, .amos-pillar__icon::after, .amos-pillar__panel, .amos-pillar__inner { transition: none; }
+    .amos-chapter__media:hover img { transform: none; }
+  }
+</style>
+
+<script>
+  (() => {
+    const init = (root) => {
+      const worlds = root.querySelector('.amos-worlds');
+      if (worlds) {
+        const words = worlds.querySelectorAll('[data-world-to]');
+        const panels = worlds.querySelectorAll('[data-panel]');
+        const count = worlds.querySelector('[data-world-count]');
+        words.forEach((word) =>
+          word.addEventListener('click', () => {
+            const to = word.dataset.worldTo;
+            worlds.dataset.world = to;
+            if (count) count.textContent = to === 'two' ? '02' : '01';
+            words.forEach((w) => w.setAttribute('aria-pressed', String(w === word)));
+            panels.forEach((panel) => {
+              const active = panel.dataset.panel === to;
+              panel.classList.toggle('is-active', active);
+              panel.toggleAttribute('inert', !active);
+              panel.setAttribute('aria-hidden', String(!active));
+            });
+          })
+        );
+      }
+
+      const items = root.querySelectorAll('.amos-pillar');
+      items.forEach((item) => {
+        const toggle = item.querySelector('.amos-pillar__toggle');
+        toggle.addEventListener('click', () => {
+          const opening = toggle.getAttribute('aria-expanded') !== 'true';
+          items.forEach((other) => {
+            const open = other === item && opening;
+            other.classList.toggle('is-open', open);
+            other.querySelector('.amos-pillar__toggle').setAttribute('aria-expanded', String(open));
+            other.querySelector('.amos-pillar__panel').toggleAttribute('inert', !open);
+          });
+        });
+      });
+    };
+
+    document.querySelectorAll('[data-amos-story]').forEach(init);
+    document.addEventListener('shopify:section:load', (event) =>
+      event.target.querySelectorAll('[data-amos-story]').forEach(init)
+    );
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "AMOS story",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "header", "content": "Two worlds" },
+    { "type": "text", "id": "label", "label": "Label", "default": "Our story" },
+    { "type": "text", "id": "meta", "label": "Small text next to the label", "default": "Amos. Designed in Oslo, Norway" },
+    { "type": "text", "id": "title_start", "label": "Title, first words", "default": "From the" },
+    { "type": "text", "id": "world_one", "label": "First world (tappable)", "default": "block" },
+    { "type": "text", "id": "title_middle", "label": "Title, middle words", "default": "to the" },
+    { "type": "text", "id": "world_two", "label": "Second world (tappable)", "default": "boardroom" },
+    { "type": "richtext", "id": "world_one_text", "label": "Text for first world", "default": "<p>Where you come from.</p>" },
+    { "type": "richtext", "id": "world_two_text", "label": "Text for second world", "default": "<p>Where you're going.</p>" },
+    { "type": "text", "id": "constant", "label": "Line shown in both worlds", "default": "AMOS is built for both." },
+    { "type": "text", "id": "hint", "label": "Hint", "default": "Tap either word to switch worlds." },
+    { "type": "color", "id": "world_one_bg", "label": "First world background", "default": "#fffcf6" },
+    { "type": "color", "id": "world_one_fg", "label": "First world text", "default": "#104b3b" },
+    { "type": "color", "id": "world_two_bg", "label": "Second world background", "default": "#104b3b" },
+    { "type": "color", "id": "world_two_fg", "label": "Second world text", "default": "#fffcf6" },
+    { "type": "header", "content": "Values" },
+    { "type": "text", "id": "pillars_heading", "label": "Values heading", "default": "What we stand for" }
+  ],
+  "blocks": [
+    {
+      "type": "chapter",
+      "name": "Chapter",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Who we are" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Tell your story here.</p>" },
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "caption", "label": "Photo caption" }
+      ]
+    },
+    {
+      "type": "pillar",
+      "name": "Value",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Value", "default": "Adaptability" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Describe this value.</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "AMOS story" }]
+}
+{% endschema %}

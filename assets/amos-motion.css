@@ -1,0 +1,148 @@
+/* AMOS motion: one easing, three moves. Headlines wipe up, photos uncover as you scroll, links draw their line. */
+:root { --amos-ease: cubic-bezier(0.45, 0.02, 0.09, 0.98); }
+
+@keyframes amos-wipe-up {
+  from { clip-path: inset(100% -10% -15% -10%); transform: translateY(0.3em); }
+  to { clip-path: inset(-10% -10% -15% -10%); transform: none; }
+}
+@keyframes amos-uncover {
+  from { clip-path: inset(24% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes amos-settle-in {
+  from { scale: 1.16; }
+  to { scale: 1; }
+}
+@keyframes amos-lift {
+  from { opacity: 0; transform: translateY(3.2rem); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes amos-drift {
+  from { translate: 0 var(--amos-drift, 4rem); }
+  to { translate: 0 calc(var(--amos-drift, 4rem) * -1); }
+}
+
+/* Hover: links draw a line in from the left and take it out to the right */
+.amos-arrow-link,
+.amos-pdp-back,
+.amos-footer li a,
+.amos-index__foot .amos-label {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) right 100% / 0 1px no-repeat;
+  padding-bottom: 0.2rem;
+  transition: background-size 0.55s var(--amos-ease);
+}
+.amos-arrow-link:hover,
+.amos-pdp-back:hover,
+.amos-footer li a:hover,
+.amos-index__tile:hover .amos-index__foot .amos-label {
+  background-position: left 100%;
+  background-size: 100% 1px;
+}
+.amos-arrow-link [aria-hidden],
+.amos-index__foot [aria-hidden] { display: inline-block; transition: transform 0.55s var(--amos-ease); }
+.amos-arrow-link:hover [aria-hidden],
+.amos-index__tile:hover .amos-index__foot [aria-hidden] { transform: translateX(0.5rem); }
+.amos-index__media { overflow: hidden; }
+.amos-index__media img { transition: transform 1.4s var(--amos-ease); }
+.amos-index__tile:hover .amos-index__media img { transform: scale(1.04); }
+
+/* Our story: the two worlds speak in the serif, and the chosen one gets an orange line that draws itself */
+html body .amos-worlds__word {
+  position: relative;
+  font-family: var(--amos-serif);
+  font-size: 1.06em;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  opacity: 0.4;
+}
+html body .amos-worlds__word::after {
+  content: '';
+  position: absolute;
+  left: 0.04em;
+  right: 0.04em;
+  bottom: 0.02em;
+  height: 0.05em;
+  background: rgb(var(--amos-accent));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.7s var(--amos-ease);
+}
+html body .amos-worlds__word:hover { opacity: 0.75; }
+html body .amos-worlds__word[aria-pressed='true'] { opacity: 1; text-decoration: none; }
+html body .amos-worlds__word[aria-pressed='true']::after { transform: scaleX(1); transform-origin: left; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Page load: the big words wipe up out of a mask */
+  .amos-hero__title,
+  .amos-shop__heading,
+  .amos-pdp-title h1,
+  .amos-worlds__title {
+    animation: amos-wipe-up 1.1s var(--amos-ease) 0.3s both;
+  }
+
+  /* The story drawers open and close smoothly where the browser allows it */
+  .amos-pdp-story { interpolate-size: allow-keywords; }
+  .amos-pdp-story__item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 0.55s var(--amos-ease), content-visibility 0.55s allow-discrete;
+  }
+  .amos-pdp-story__item[open]::details-content { block-size: auto; }
+
+  /* Scroll: tied to the scrollbar itself, so it moves as fast as the shopper does */
+  @supports (animation-timeline: view()) {
+    .amos-index__media,
+    .amos-cell__media {
+      animation: amos-uncover var(--amos-ease) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .amos-index__media img {
+      animation: amos-settle-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+    .amos-statement,
+    .amos-chapter,
+    .amos-pillars__head,
+    .amos-pillar,
+    .amos-index__foot,
+    .rich-text__blocks > *,
+    .related-products .grid__item {
+      animation: amos-lift var(--amos-ease) both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 75%;
+    }
+    @media screen and (min-width: 750px) {
+      .product--stacked .product__media-item .product-media-container {
+        animation: amos-uncover var(--amos-ease) both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 90%;
+      }
+      .product--stacked .product__media-item img {
+        animation: amos-settle-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 50%;
+      }
+    }
+    /* The index columns travel at different speeds */
+    @media screen and (min-width: 990px) {
+      .amos-index__tile:nth-child(2) { --amos-drift: 5rem; }
+      .amos-index__tile:nth-child(3) { --amos-drift: 2.4rem; }
+      .amos-index__tile:nth-child(n + 2) {
+        animation: amos-drift linear both;
+        animation-timeline: view();
+        animation-range: cover 0% cover 100%;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .amos-worlds__word::after { transition: none; }
+  .amos-index__tile:hover .amos-index__media img { transform: none; }
+}

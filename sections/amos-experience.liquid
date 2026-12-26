@@ -1,0 +1,35 @@
+{%- liquid
+  assign amos_sans_500 = settings.type_body_font | font_modify: 'weight', '500'
+  assign amos_sans_600 = settings.type_body_font | font_modify: 'weight', '600'
+  assign amos_serif_italic = settings.type_header_font | font_modify: 'style', 'italic'
+-%}
+{% style %}
+  {{ amos_sans_500 | font_face: font_display: 'swap' }}
+  {{ amos_sans_600 | font_face: font_display: 'swap' }}
+  {{ amos_serif_italic | font_face: font_display: 'swap' }}
+  :root {
+    --amos-sans: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    --amos-serif: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+  }
+{% endstyle %}
+{{ 'amos-experience.css' | asset_url | stylesheet_tag }}
+{{ 'amos-palette.css' | asset_url | stylesheet_tag }}
+{{ 'amos-editorial.css' | asset_url | stylesheet_tag }}
+{{ 'amos-cart.css' | asset_url | stylesheet_tag }}
+{%- if template.name == 'product' or template.name == 'collection' or template.name == 'index' -%}
+  {{ 'amos-pages.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+{%- if template.name == 'collection' or template.name == 'index' -%}
+  {{ 'amos-collection.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+{{ 'amos-motion.css' | asset_url | stylesheet_tag }}
+{{ 'amos-accent.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'amos-experience.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "AMOS experience",
+  "class": "amos-experience-section",
+  "settings": []
+}
+{% endschema %}

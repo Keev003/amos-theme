@@ -1,0 +1,17 @@
+<section class="r-made">
+  <p class="r-made__meta">{{ shop.name | escape }}&copy;{{ 'now' | date: '%Y' }}<br>{{ section.settings.meta | escape }}</p>
+  <p class="r-made__text">{{ section.settings.text | escape }}</p>
+  <span class="r-made__mark r-mask" aria-hidden="true"></span>
+</section>
+
+{% schema %}
+{
+  "name": "AMOS ritual made in",
+  "class": "r-made-section",
+  "settings": [
+    { "type": "text", "id": "meta", "label": "Second line", "default": "Designed in Oslo" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Where we come from shapes how we dress. We design in Oslo for people who carry their roots with them, from the block to the boardroom. Made for us, by us." }
+  ],
+  "presets": [{ "name": "AMOS ritual made in" }]
+}
+{% endschema %}

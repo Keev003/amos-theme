@@ -1,0 +1,15 @@
+<section class="r-intro">
+  <span class="r-intro__mark r-mask" aria-hidden="true"></span>
+  <p class="r-intro__text" data-r-words>{{ section.settings.text | escape }}</p>
+</section>
+
+{% schema %}
+{
+  "name": "AMOS ritual intro",
+  "class": "r-intro-section",
+  "settings": [
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Born between two worlds. AMOS makes versatile pieces for people who move from the neighbourhood to the meeting room without changing who they are. Designed in Oslo, made to be worn everywhere." }
+  ],
+  "presets": [{ "name": "AMOS ritual intro" }]
+}
+{% endschema %}

@@ -1,0 +1,167 @@
+{%- liquid
+  assign menu = linklists[section.settings.menu]
+  assign logo = section.settings.logo | default: settings.logo
+  if logo != blank
+    assign logo_url = logo | image_url: width: 800
+  endif
+  assign show_intro = false
+  if section.settings.intro and template.name == 'index'
+    assign show_intro = true
+  endif
+  comment
+    Pages with products follow the products: only Block pages are Block, every other shop page is Boardroom.
+  endcomment
+  assign page_world = ''
+  case template.name
+    when 'collection', 'list-collections', 'search'
+      assign page_world = 'boardroom'
+      if collection.handle == 'block'
+        assign page_world = 'block'
+      endif
+    when 'product'
+      assign page_world = 'boardroom'
+      for c in product.collections
+        if c.handle == 'block'
+          assign page_world = 'block'
+        endif
+      endfor
+  endcase
+  comment
+    On shop pages the menu switch also opens that collection, so Block always lands on the Block page and its vote. Everywhere else it recolours the page in place.
+  endcomment
+  assign world_go = false
+  case template.name
+    when 'collection', 'list-collections', 'product', 'search'
+      assign world_go = true
+  endcase
+  assign block_soon = true
+  if collections['block'].products_count > 0
+    assign block_soon = false
+  endif
+-%}
+<script>
+  (function () {
+    var w = '{{ page_world }}';
+    try { if (w) { localStorage.setItem('amos-world', w); } else { w = localStorage.getItem('amos-world') || ''; } } catch (e) {}
+    document.documentElement.dataset.rWorld = w === 'block' ? 'block' : 'boardroom';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+{{ 'amos-ritual.css' | asset_url | stylesheet_tag }}
+{{ 'amos-ritual-pages.css' | asset_url | stylesheet_tag }}
+{{ 'amos-world.css' | asset_url | stylesheet_tag }}
+<style>:root { --r-logo: url('{{ logo_url }}'); }
+.r-menu__foot { align-items: center; }
+.r-menu__foot .r-worlds { margin-right: auto; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.r-menu__foot .r-worlds button { color: rgb(var(--r-paper)); }
+.r-menu__foot .r-worlds button[aria-pressed="true"] { color: rgb(var(--r-ink)); }
+@media screen and (max-width: 749px) {
+  .r-menu__foot .r-worlds { flex-basis: 100%; margin: 0 0 0.4rem; }
+  .r-menu__foot .r-worlds button { flex: 1; justify-content: center; }
+}
+</style>
+
+{%- if show_intro -%}
+  <div class="r-loader" aria-hidden="true">
+    <div class="r-loader__frame">
+      {%- for i in (1..6) -%}
+        {%- assign key = 'intro_image_' | append: i -%}
+        {%- assign img = section.settings[key] -%}
+        {%- if img != blank -%}
+          {%- if i == 6 -%}
+            {%- render 'amos-r-fill-img', image: img, eager: true, alt: '' -%}
+          {%- else -%}
+            {{ img | image_url: width: 1500 | image_tag: widths: '600, 900, 1200, 1500', sizes: '(max-width: 749px) 60vw, 30vw', alt: '', loading: 'eager' }}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <div class="r-loader__center">
+      <div class="r-loader__bar"><i></i></div>
+      <span class="r-loader__logo r-mask"></span>
+    </div>
+    <p class="r-loader__tag">{{ section.settings.intro_tag | escape }}</p>
+    <p class="r-loader__count">000</p>
+  </div>
+  <script>
+    (function () {
+      var h = document.documentElement, l = document.querySelector('.r-loader'), seen = false;
+      /* Plays when someone arrives from outside or refreshes; not when they click back to the home page from inside the site */
+      var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+      var type = nav ? nav.type : 'navigate';
+      var inside = document.referrer.indexOf(location.origin) === 0;
+      if (type === 'back_forward' || (type === 'navigate' && inside)) seen = true;
+      if (location.search.indexOf('intro') > -1) seen = false;
+      if (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches || (window.Shopify && Shopify.designMode)) {
+        if (l) l.remove();
+        h.classList.add('r-ready');
+      } else {
+        h.classList.add('r-loading');
+      }
+    })();
+  </script>
+{%- endif -%}
+
+<header class="r-head{% if template.name == 'index' %} is-dark{% endif %}">
+  <button type="button" class="r-head__btn" data-r-menu aria-expanded="false" aria-controls="RMenu">
+    <span class="r-roll"><span data-t="Menu">Menu</span></span>
+  </button>
+  <a class="r-head__home" href="{{ routes.root_url }}">
+    <span class="r-head__logo r-mask" aria-hidden="true"></span>
+    <span class="visually-hidden">{{ shop.name | escape }}</span>
+  </a>
+  <a class="r-head__btn r-head__cart" href="{{ routes.cart_url }}" data-r-cart>
+    <span class="r-roll"><span data-t="Cart ({{ cart.item_count }})">Cart (<span data-r-count>{{ cart.item_count }}</span>)</span></span>
+  </a>
+  <span id="cart-icon-bubble" hidden></span>
+</header>
+
+<nav class="r-menu" id="RMenu" aria-label="Menu" aria-hidden="true">
+  <ul class="r-menu__list" role="list">
+    {%- for link in menu.links -%}
+      <li>
+        <a class="r-menu__link" href="{{ link.url }}" style="--i: {{ forloop.index0 }};"{% if link.current %} aria-current="page"{% endif %}>
+          <span class="r-menu__no">( {{ forloop.index | prepend: '0' | slice: -2, 2 }} )</span>
+          <span class="r-menu__word">{{ link.title | escape }}</span>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+  <div class="r-menu__foot">
+    <div class="r-worlds r-worlds--menu" role="group" aria-label="Choose a collection">
+      <button type="button" data-r-world-set="boardroom" data-label="Boardroom" aria-pressed="true"{% if world_go %} data-r-world-href="{{ collections['boardroom'].url }}"{% endif %}><span class="r-worlds__no">( 01 )</span> Boardroom</button>
+      <button type="button" data-r-world-set="block" data-label="Block" aria-pressed="false"{% if world_go %} data-r-world-href="{{ collections['block'].url }}"{% endif %}><span class="r-worlds__no">( 02 )</span> Block{% if block_soon %}<sup>Soon</sup>{% endif %}</button>
+    </div>
+    <a href="{{ routes.search_url }}">Search</a>
+    {%- if shop.customer_accounts_enabled -%}<a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">Account</a>{%- endif -%}
+    {%- if settings.social_instagram_link != blank -%}<a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener">Instagram</a>{%- endif -%}
+    {%- if settings.social_tiktok_link != blank -%}<a href="{{ settings.social_tiktok_link }}" target="_blank" rel="noopener">TikTok</a>{%- endif -%}
+    <a href="{{ routes.cart_url }}" data-r-cart>Cart (<span data-r-count>{{ cart.item_count }}</span>)</a>
+  </div>
+</nav>
+
+<script src="{{ 'amos-ritual.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'amos-ritual-pages.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'amos-cart-discount.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "AMOS ritual header",
+  "class": "r-head-section",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "A PNG with a transparent background. It is coloured to match what is behind it." },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "header", "content": "Start-up screen" },
+    { "type": "checkbox", "id": "intro", "label": "Show on the home page", "info": "Plays when someone arrives or refreshes the home page.", "default": true },
+    { "type": "text", "id": "intro_tag", "label": "Corner line", "default": "From the block to the boardroom" },
+    { "type": "image_picker", "id": "intro_image_1", "label": "Photo 1" },
+    { "type": "image_picker", "id": "intro_image_2", "label": "Photo 2" },
+    { "type": "image_picker", "id": "intro_image_3", "label": "Photo 3" },
+    { "type": "image_picker", "id": "intro_image_4", "label": "Photo 4" },
+    { "type": "image_picker", "id": "intro_image_5", "label": "Photo 5" },
+    { "type": "image_picker", "id": "intro_image_6", "label": "Last photo", "info": "Use the first hero photo so the screen opens straight into it." }
+  ]
+}
+{% endschema %}

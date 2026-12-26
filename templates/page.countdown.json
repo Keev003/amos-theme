@@ -1,0 +1,97 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "collapsible_content_wGz4By": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_BtEhxJ": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "AMOS - Brand Foundation",
+            "icon": "none",
+            "row_content": "<p><strong>AMOS is a contemporary unisex wear brand built for people who move between worlds.</strong></p><p>We create elevated essentials that transition seamlessly from one environment to another. From neighborhood to meeting room. From family gatherings to late nights in the city. From where you come from to where you’re going.</p><p>AMOS is not about escaping your roots. It is about carrying them with you.</p><p>The brand exists for a generation that understands adaptation. People who have learned to navigate different social codes, expectations, and environments without losing themselves in the process.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_KBH8VN": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Brand Idea",
+            "icon": "none",
+            "row_content": "<p><strong>Block to Boardroom</strong></p><p>Not as a costume.</p><p>Not as transformation.</p><p>As continuity.</p><p>AMOS is built around the reality that modern life requires movement between different spaces and identities. We design clothing that supports that movement without forcing compromise.</p><p>Comfort without looking casual.</p><p>Sophistication without looking corporate.</p><p>Confidence without looking performative.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_kbzdrB": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Brand Purpose",
+            "icon": "none",
+            "row_content": "<p>AMOS exists to challenge the idea that success requires distancing yourself from your background.</p><p>We believe people should be able to enter any room without changing who they are.</p><p><strong>Our mission?</strong></p><p>To create versatile clothing that allows ambitious people to move confidently between every part of their lives without sacrificing comfort, identity, or authenticity.</p><p><strong>Our vision?</strong></p><p>To become the defining Scandinavian lifestyle brand for a generation that grew up navigating multiple worlds.</p><p>A brand that proves where you come from and where you’re going can coexist.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_GEUGF3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Brand Pillars",
+            "icon": "none",
+            "row_content": "<p><strong>1. Adaptability<br/></strong>Life is fluid.<br/>One day can include multiple environments, social circles, and expectations.<br/><br/>AMOS designs for that reality.<br/>⸻<br/><strong>2. Comfort Without Compromise<br/></strong>Comfort should not come at the expense of style.<br/>Style should not come at the expense of comfort.<br/><br/>Every piece should deliver both.<br/>⸻<br/><strong>3. Authentic Ambition<br/></strong>We celebrate ambition without pretending everyone starts from the same place.<br/>Success is not about fitting into someone else’s mold.<br/><br/>It is about creating your own.<br/>⸻<br/><strong>4. Cultural Navigation<br/></strong>Many people grow up learning how to read different rooms.<br/>How to speak different languages socially.<br/>How to code-switch.<br/><br/>AMOS recognizes this experience and turns it into a strength rather than something to hide.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_CCmPCh": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Brand Manifesto",
+            "icon": "none",
+            "row_content": "<p>We know what it means to move between worlds.<br/>To learn different rules for different rooms.<br/>To adapt without losing yourself.<br/>To carry one version of yourself into places that were built for another.<br/>We know ambition.<br/>Not the polished version.<br/>The real version.<br/>The version built from long commutes, limited opportunities, and the expectation that you should settle for less.</p><p><br/>AMOS was built for movement.<br/>For the meetings.<br/>For the dinners.<br/>For the celebrations.<br/>For the moments that matter.<br/>For people who know where they come from and where they are going.<br/>Because success should never require a costume.<br/>And confidence should never require compromise.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_BtEhxJ",
+        "collapsible_row_KBH8VN",
+        "collapsible_row_kbzdrB",
+        "collapsible_row_GEUGF3",
+        "collapsible_row_CCmPCh"
+      ],
+      "name": "t:sections.collapsible_content.presets.name",
+      "settings": {
+        "caption": "",
+        "heading": "Our Story",
+        "heading_size": "h0",
+        "heading_alignment": "center",
+        "layout": "none",
+        "container_color_scheme": "scheme-1",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main",
+    "collapsible_content_wGz4By"
+  ]
+}

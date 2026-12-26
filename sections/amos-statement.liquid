@@ -1,0 +1,30 @@
+<div class='amos-statement amos-wide' style='padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;'>
+  <div class='amos-statement__meta'>
+    {%- if section.settings.label != blank -%}<p class='amos-aside'>( {{ section.settings.label | escape }} )</p>{%- endif -%}
+    {%- if section.settings.meta != blank -%}<p class='amos-label amos-label--muted'>{{ section.settings.meta | escape }}</p>{%- endif -%}
+  </div>
+  <div class='amos-statement__body'>
+    <div class='amos-statement__text'>{{ section.settings.text }}</div>
+    {%- if section.settings.link_label != blank and section.settings.link != blank -%}
+      <a class='amos-arrow-link' href='{{ section.settings.link }}'>{{ section.settings.link_label | escape }} <span aria-hidden='true'>&rarr;</span></a>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "AMOS statement",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "About Amos" },
+    { "type": "text", "id": "meta", "label": "Small text under the label", "default": "Designed in Oslo, Norway" },
+    { "type": "richtext", "id": "text", "label": "Statement", "default": "<p>AMOS makes versatile pieces for people who move between worlds.</p>" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Read our story" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 8, "unit": "px", "label": "Top padding", "default": 120 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 8, "unit": "px", "label": "Bottom padding", "default": 120 }
+  ],
+  "presets": [{ "name": "AMOS statement" }]
+}
+{% endschema %}

@@ -1,0 +1,70 @@
+{%- liquid
+  assign index_menu = linklists[section.settings.menu_index]
+  assign help_menu = linklists[section.settings.menu_help]
+-%}
+<footer class="r-foot">
+  <div class="r-foot__top">
+    <p class="r-foot__brand">{{ shop.name | escape }}<br>{{ section.settings.tagline | escape }}</p>
+    {%- form 'customer', id: 'RFootNewsletter', class: 'r-foot__form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label class="visually-hidden" for="RFootEmail">Email</label>
+      <input id="RFootEmail" class="r-foot__field" type="email" name="contact[email]" placeholder="Email" autocomplete="email" autocapitalize="off" spellcheck="false" required>
+      <button type="submit" class="r-foot__submit"><span class="r-roll"><span data-t="Subscribe">Subscribe</span></span></button>
+      {%- if form.posted_successfully? -%}
+        <p class="r-foot__msg" role="status">Thanks. You are on the list.</p>
+      {%- elsif form.errors -%}
+        <p class="r-foot__msg" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+
+  <div class="r-foot__rows">
+    {%- if index_menu.links.size > 0 -%}
+      <nav class="r-foot__row" aria-label="{{ section.settings.heading_index | escape }}">
+        <h2>{{ section.settings.heading_index | escape }}</h2>
+        <ul role="list">{%- for link in index_menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}</ul>
+      </nav>
+    {%- endif -%}
+    {%- if help_menu.links.size > 0 -%}
+      <nav class="r-foot__row" aria-label="{{ section.settings.heading_help | escape }}">
+        <h2>{{ section.settings.heading_help | escape }}</h2>
+        <ul role="list">{%- for link in help_menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}</ul>
+      </nav>
+    {%- endif -%}
+    <div class="r-foot__row">
+      <h2>Social</h2>
+      <ul role="list">
+        {%- if settings.social_instagram_link != blank -%}<li><a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener">Instagram</a></li>{%- endif -%}
+        {%- if settings.social_tiktok_link != blank -%}<li><a href="{{ settings.social_tiktok_link }}" target="_blank" rel="noopener">TikTok</a></li>{%- endif -%}
+      </ul>
+    </div>
+    {%- if shop.policies.size > 0 -%}
+      <div class="r-foot__row">
+        <h2>Legal</h2>
+        <ul role="list">{%- for policy in shop.policies -%}<li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>{%- endfor -%}</ul>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <a class="r-foot__home" href="{{ routes.root_url }}"><span class="r-foot__mark r-mask" aria-hidden="true"></span><span class="visually-hidden">{{ shop.name | escape }}, home</span></a>
+
+  <div class="r-foot__base">
+    <p>All rights reserved _ {{ shop.name | escape }}&copy;{{ 'now' | date: '%Y' }}</p>
+    <p>{{ section.settings.location | escape }}</p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "AMOS ritual footer",
+  "class": "r-foot-section",
+  "settings": [
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "From the block to the boardroom" },
+    { "type": "text", "id": "location", "label": "Location", "default": "Designed in Oslo, Norway" },
+    { "type": "text", "id": "heading_index", "label": "First menu heading", "default": "Site index" },
+    { "type": "link_list", "id": "menu_index", "label": "First menu", "default": "main-menu" },
+    { "type": "text", "id": "heading_help", "label": "Second menu heading", "default": "Help" },
+    { "type": "link_list", "id": "menu_help", "label": "Second menu", "default": "footer" }
+  ]
+}
+{% endschema %}

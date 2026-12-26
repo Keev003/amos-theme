@@ -1,0 +1,121 @@
+{{ 'amos-cell.css' | asset_url | stylesheet_tag }}
+{{ 'amos-shop.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'amos-cell.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'amos-shop.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign block_collection = collections['block']
+  assign boardroom_collection = collections['boardroom']
+  assign start = section.settings.start_world
+  assign show_switch = true
+  assign is_page = false
+  if template.name == 'collection'
+    assign is_page = true
+    if collection.handle == 'block' or collection.handle == 'boardroom'
+      assign start = collection.handle
+    elsif collection.handle != 'all'
+      assign show_switch = false
+      assign start = 'boardroom'
+    endif
+  endif
+  assign use_rows = false
+  if is_page or section.settings.layout == 'rows'
+    assign use_rows = true
+  endif
+  assign worlds = 'block,boardroom' | split: ','
+  if show_switch
+    assign page_title = 'Shop'
+    assign page_count = collections.all.products_count
+  else
+    assign page_title = collection.title
+    assign page_count = collection.products_count
+  endif
+-%}
+
+<div class="amos-shop{% if is_page %} amos-shop--page{% endif %}{% if use_rows %} amos-shop--rows{% endif %}" data-world="{{ start }}">
+  <div class="page-width" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+    {%- if is_page -%}
+      <header class="amos-shop__head">
+        <p class="amos-label amos-shop__crumb"><a href="{{ routes.root_url }}">Amos</a> <span aria-hidden="true">/</span> {{ page_title | escape }}</p>
+        <h1 class="amos-shop__heading">{{ page_title | escape }}</h1>
+        <div class="amos-shop__count">
+          <p class="amos-aside">( {% if page_count < 10 %}0{% endif %}{{ page_count }} )</p>
+          <p class="amos-label">{% if page_count == 1 %}Piece{% else %}Pieces{% endif %}, designed in Oslo</p>
+        </div>
+      </header>
+    {%- elsif section.settings.label != blank -%}
+      <p class="amos-aside amos-shop__label">( {{ section.settings.label | escape }} )</p>
+    {%- endif -%}
+    {%- if show_switch -%}
+      <div class="amos-shop__switch" role="group" aria-label="Collection">
+        {%- for world in worlds -%}
+          <button type="button" class="amos-shop__word" data-shop-world="{{ world }}" aria-pressed="{% if world == start %}true{% else %}false{% endif %}">{{ world | capitalize }}</button>
+        {%- endfor -%}
+      </div>
+      {%- for world in worlds -%}
+        {%- liquid
+          if world == 'block'
+            assign source = block_collection
+          else
+            assign source = boardroom_collection
+          endif
+          assign loading = 'lazy'
+          if world == start and template.name == 'collection'
+            assign loading = 'eager'
+          endif
+        -%}
+        <div class="amos-shop__panel" data-panel="{{ world }}" {% unless world == start %}hidden{% endunless %}>
+          {%- if source.products.size > 0 -%}
+            {%- if use_rows -%}
+              <ul class="amos-rows" role="list">
+                {%- for product in source.products -%}
+                  {% render 'amos-row', product: product, index: forloop.index, loading: loading %}
+                {%- endfor -%}
+              </ul>
+            {%- else -%}
+              <ul class="amos-cells amos-cells--3" role="list">
+                {%- for product in source.products -%}
+                  {% render 'amos-cell', product: product, loading: loading %}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          {%- elsif request.design_mode and world == section.settings.start_world -%}
+            <ul class="amos-cells amos-cells--3" role="list">
+              {% render 'amos-cell-demo' %}
+            </ul>
+          {%- else -%}
+            <p class="amos-shop__empty">{{ section.settings.empty_text | escape }}</p>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    {%- else -%}
+      {%- if collection.products.size > 0 -%}
+        <ul class="amos-rows" role="list">
+          {%- for product in collection.products -%}
+            {% render 'amos-row', product: product, index: forloop.index, loading: 'lazy' %}
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        <p class="amos-shop__empty">{{ section.settings.empty_text | escape }}</p>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "AMOS products",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "paragraph", "content": "Shows the products in the collections Block and Boardroom." },
+    { "type": "text", "id": "label", "label": "Label above the collections", "info": "Home page only. Shown in brackets, for example ( Featured products ). Leave empty to hide." },
+    { "type": "select", "id": "layout", "label": "Layout", "info": "The shop and collection pages always use rows.", "options": [{ "value": "grid", "label": "Grid of cells" }, { "value": "rows", "label": "One row per piece" }], "default": "grid" },
+    { "type": "select", "id": "start_world", "label": "Shown first", "options": [{ "value": "block", "label": "Block" }, { "value": "boardroom", "label": "Boardroom" }], "default": "boardroom" },
+    { "type": "text", "id": "empty_text", "label": "Text when there are no products", "default": "Coming soon" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top padding", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom padding", "default": 64 }
+  ],
+  "presets": [{ "name": "AMOS products" }]
+}
+{% endschema %}

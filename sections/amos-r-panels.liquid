@@ -1,0 +1,41 @@
+<section class="r-panels">
+  {%- for block in section.blocks -%}
+    <a class="r-panel" href="{{ block.settings.link | default: '#' }}"{% if block.settings.link contains 'http' %} target="_blank" rel="noopener"{% endif %} style="--pos: {{ block.settings.position }};" data-r-dark {{ block.shopify_attributes }}>
+      <div class="r-panel__in">
+        {%- if block.settings.image != blank -%}
+          {%- render 'amos-r-fill-img', image: block.settings.image, eager: false -%}
+        {%- endif -%}
+      </div>
+      <div class="r-panel__row">
+        <span><span class="r-panel__no">( {{ forloop.index | prepend: '0' | slice: -2, 2 }} )</span>{{ block.settings.label | escape }}</span>
+        <span class="r-bracket">{{ block.settings.link_label | escape }}</span>
+      </div>
+    </a>
+  {%- endfor -%}
+</section>
+
+{% schema %}
+{
+  "name": "AMOS ritual panels",
+  "class": "r-panels-section",
+  "blocks": [
+    {
+      "type": "panel",
+      "name": "Panel",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "select", "id": "position", "label": "Focus", "default": "50% 40%", "options": [
+          { "value": "50% 15%", "label": "Top" },
+          { "value": "50% 40%", "label": "Middle" },
+          { "value": "50% 75%", "label": "Bottom" }
+        ] },
+        { "type": "text", "id": "label", "label": "Label", "default": "Collection 01" },
+        { "type": "text", "id": "link_label", "label": "Link text", "default": "Shop now" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "AMOS ritual panels" }]
+}
+{% endschema %}

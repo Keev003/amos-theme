@@ -1,0 +1,75 @@
+{%- comment -%} One product as an editorial row on the shop page. Accepts: product, index, loading {%- endcomment -%}
+{%- liquid
+  assign front = product.media[0]
+  assign detail = product.media[1] | default: product.media[0]
+  assign thumb = product.media[2] | default: product.media[0]
+  assign name_parts = product.title | split: ' - '
+  assign base = name_parts | first
+  assign code = product.selected_or_first_available_variant.sku | default: ''
+  if product.variants.size > 1 and code contains '-'
+    assign code_parts = code | split: '-'
+    assign code_last = code_parts | last
+    assign code = code | remove_last: code_last | remove_last: '-'
+  endif
+  assign intro = product.description | split: '<h3>' | first | strip_html | truncatewords: 24
+  assign odd = index | modulo: 2
+-%}
+<li class="amos-row{% if odd == 0 %} amos-row--flip{% endif %}">
+  <div class="amos-row__bar">
+    <span class="amos-aside">( {% if index < 10 %}0{% endif %}{{ index }} )</span>
+    <span class="amos-label">{{ base | escape }}{% if name_parts.size > 1 %} [{{ name_parts[1] | escape }}]{% endif %}</span>
+    <span class="amos-label">{{ product.price | money_without_trailing_zeros }}</span>
+  </div>
+
+  <a class="amos-row__main" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if front -%}{{ front | image_url: width: 1400 | image_tag: widths: '500,800,1100,1400', sizes: '(min-width: 990px) 42vw, 50vw', loading: loading, alt: '' }}{%- endif -%}
+  </a>
+  <a class="amos-row__detail" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if detail -%}{{ detail | image_url: width: 1100 | image_tag: widths: '400,700,1100', sizes: '(min-width: 990px) 33vw, 50vw', loading: 'lazy', alt: '' }}{%- endif -%}
+  </a>
+
+  <div class="amos-row__info">
+    <a class="amos-row__thumb" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+      {%- if thumb -%}{{ thumb | image_url: width: 300 | image_tag: widths: '150,300', sizes: '9rem', loading: 'lazy', alt: '' }}{%- endif -%}
+    </a>
+    <h2 class="amos-row__title"><a href="{{ product.url }}">{{ base | escape }}{% if name_parts.size > 1 %} <span>[{{ name_parts[1] | escape }}]</span>{% endif %}</a></h2>
+    <div class="amos-row__meta">
+      <p class="amos-row__price">{{ product.price | money_without_trailing_zeros }}</p>
+      {%- if code != blank -%}<p class="amos-label amos-label--muted">({{ code | escape }})</p>{%- endif -%}
+    </div>
+    {%- if intro != blank -%}<p class="amos-row__intro">{{ intro }}</p>{%- endif -%}
+
+    {%- capture dots -%}
+      {%- for p in collections.all.products -%}
+        {%- assign pp = p.title | split: ' - ' -%}
+        {%- if pp.size > 1 and pp[0] == base -%}
+          <li><a href="{{ p.url }}" class="amos-pdp-colours__dot{% if p.id == product.id %} is-current{% endif %}" title="{{ pp[1] | escape }}" aria-label="{{ pp[1] | escape }}"{% if p.id == product.id %} aria-current="true"{% endif %}>{{ p.featured_image | image_url: width: 96 | image_tag: loading: 'lazy', alt: '', width: 48, height: 48 }}</a></li>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if dots != blank -%}<ul class="amos-pdp-colours__list amos-row__colours" role="list">{{ dots }}</ul>{%- endif -%}
+
+    <form
+      class="amos-cell__form amos-row__form"
+      method="post"
+      action="{{ routes.cart_add_url }}"
+      data-url="{{ routes.cart_add_url }}.js"
+      data-cart="{{ routes.cart_url }}"
+    >
+      <fieldset class="amos-cell__sizes">
+        <legend class="visually-hidden">Size</legend>
+        {%- for variant in product.variants -%}
+          <label>
+            <input type="radio" name="id" value="{{ variant.id }}" required {% unless variant.available %}disabled{% endunless %}>
+            <span>{{ variant.title | escape }}{% unless variant.available %}<em class="visually-hidden"> sold out</em>{% endunless %}</span>
+          </label>
+        {%- endfor -%}
+      </fieldset>
+      <button class="amos-cell__add amos-row__add" type="submit" disabled data-add="Add to cart" data-adding="Adding…">
+        {%- if product.available -%}Select size{%- else -%}Sold out{%- endif -%}
+      </button>
+      <p class="amos-cell__error" role="alert"></p>
+    </form>
+    <a class="amos-arrow-link amos-row__more" href="{{ product.url }}">View the piece <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</li>

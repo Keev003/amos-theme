@@ -1,0 +1,89 @@
+/* AMOS accent: burnt orange as the third colour. It marks what you point at, what you picked, and the numbers that guide you.
+   It stays off dark green and off photos, where it would lose contrast. The Our story worlds set their own shade. */
+:root { --amos-ink: 16, 75, 59; --amos-page: 255, 252, 246; --amos-pop: var(--amos-accent); }
+.amos-hero, .amos-shop[data-world='block'], .color-scheme-2, .amos-contact__image { --amos-pop: var(--amos-cream); }
+
+/* 1. Every hover line is orange, and a touch thicker so it reads */
+html body .header__menu-item span,
+html body .header__icon::before,
+html body .header-localization .localization-form__select > span,
+html body .amos-arrow-link,
+html body .amos-pdp-back,
+html body .amos-footer li a,
+html body .amos-index__foot .amos-label,
+html body .amos-contact__value,
+html body .amos-shop__crumb a,
+html body .amos-contact__crumb a {
+  text-decoration: none !important;
+  background-image: linear-gradient(rgb(var(--amos-pop)), rgb(var(--amos-pop)));
+  background-repeat: no-repeat;
+  background-position: right 100%;
+  background-size: 0 2px;
+  padding-bottom: 0.25rem;
+  transition: background-size 0.55s var(--amos-ease);
+}
+html body .header__icon, html body .header-localization .localization-form__select { text-decoration: none !important; }
+html body .header__menu-item:hover span,
+html body .header__active-menu-item,
+html body .header__icon:hover::before,
+html body .header-localization .localization-form__select:hover > span,
+html body .amos-arrow-link:hover,
+html body .amos-pdp-back:hover,
+html body .amos-footer li a:hover,
+html body .amos-index__tile:hover .amos-index__foot .amos-label,
+html body .amos-contact__value:hover,
+html body .amos-shop__crumb a:hover,
+html body .amos-contact__crumb a:hover {
+  background-position: left 100%;
+  background-size: 100% 2px;
+}
+/* The page you are on keeps its orange line in the menu */
+html body .header__active-menu-item { transition: none; }
+
+/* 1b. Menu drawer: the words fill with orange from left to right under the pointer */
+html body .menu-drawer__menu-item {
+  width: fit-content;
+  background-color: transparent !important;
+  background-image: linear-gradient(90deg, rgb(var(--amos-accent)) 0 50%, rgb(var(--amos-ink)) 50% 100%);
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  transition: background-position 0.6s var(--amos-ease);
+}
+html body .menu-drawer__menu-item:hover,
+html body .menu-drawer__menu-item:focus-visible,
+html body .menu-drawer__menu-item--active { background-position: 0 0; }
+html body .menu-drawer__menu-item .icon { color: rgb(var(--amos-ink)); }
+
+/* 1c. Footer mark: shown even though the base theme hides empty links, and trimmed so the logo file's edge never shows */
+html body .amos-foot a.amos-foot__mark { display: block; }
+html body .amos-foot .amos-foot__logo { clip-path: inset(3px); }
+
+/* 2. The bracketed numbers are the orange thread through every page */
+.amos-aside { color: rgb(var(--amos-pop)); }
+.amos-hero .amos-aside, .amos-contact__image .amos-aside { color: rgb(var(--amos-cream)); }
+
+/* 3. Small moments: the cart count, the loading line, selected text, titles under the pointer */
+html body .cart-count-bubble, html body .header__icon--cart .cart-count-bubble span { color: rgb(var(--amos-accent)); }
+.amos-loadbar { background: rgb(var(--amos-accent)); }
+::selection { background: rgb(var(--amos-accent)); color: rgb(var(--amos-cream)); }
+.amos-row__title a, .amos-cell__title a, .amos-pdp-colours__name { transition: color 0.4s var(--amos-ease); }
+.amos-row__title a:hover, .amos-cell__title a:hover { color: rgb(var(--amos-pop)); }
+.amos-arrow-link [aria-hidden], .amos-index__foot [aria-hidden], .amos-row__more [aria-hidden] { color: rgb(var(--amos-pop)); }
+
+/* 4. Picked and open states lean orange: drawers, sizes, swatches, topics */
+.amos-pdp-colours__dot.is-current, .amos-row__colours .amos-pdp-colours__dot.is-current { border-color: rgb(var(--amos-accent)); }
+html body .amos-row .amos-cell__sizes input:checked + span,
+html body .amos-row .amos-cell__sizes input:checked:hover + span { box-shadow: inset 0 -3px 0 rgb(var(--amos-accent)); }
+.product-form__input--pill input[type='radio']:checked + label { box-shadow: inset 0 -3px 0 rgb(var(--amos-accent)); }
+.amos-contact__chips input:checked + span { box-shadow: inset 0 -3px 0 rgb(var(--amos-accent)); }
+.amos-pdp-story__item[open] summary .amos-label, .amos-pillar.is-open .amos-pillar__name { color: rgb(var(--amos-pop)); }
+.amos-contact__field input:focus-visible, .amos-contact__field textarea:focus-visible { border-bottom-color: rgb(var(--amos-accent)); box-shadow: 0 1px 0 0 rgb(var(--amos-accent)); }
+
+@media (prefers-reduced-motion: reduce) {
+  html body .header__menu-item span, html body .header__icon::before, html body .amos-arrow-link, html body .amos-footer li a, html body .menu-drawer__menu-item { transition: none; }
+}

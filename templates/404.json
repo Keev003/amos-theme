@@ -1,0 +1,32 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "custom_liquid_FhnfaY": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<div style=\"text-align:center; padding: 0px 20px; font-family: inherit; color: #1C3126;\">\n  <h1 style=\"font-size: 2.5rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 20px;\">Something Is Coming</h1>\n  <div id=\"amos-countdown\" style=\"display: flex; justify-content: center; gap: 40px; margin-bottom: 20px;\">\n    <div style=\"display:flex; flex-direction:column; align-items:center;\">\n      <span id=\"amos-days\" style=\"font-size: 3.5rem; font-weight: 700; line-height:1;\">00</span>\n      <span style=\"font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; margin-top: 8px;\">Days</span>\n    </div>\n    <div style=\"display:flex; flex-direction:column; align-items:center;\">\n      <span id=\"amos-hours\" style=\"font-size: 3.5rem; font-weight: 700; line-height:1;\">00</span>\n      <span style=\"font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; margin-top: 8px;\">Hours</span>\n    </div>\n    <div style=\"display:flex; flex-direction:column; align-items:center;\">\n      <span id=\"amos-minutes\" style=\"font-size: 3.5rem; font-weight: 700; line-height:1;\">00</span>\n      <span style=\"font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; margin-top: 8px;\">Minutes</span>\n    </div>\n    <div style=\"display:flex; flex-direction:column; align-items:center;\">\n      <span id=\"amos-seconds\" style=\"font-size: 3.5rem; font-weight: 700; line-height:1;\">00</span>\n      <span style=\"font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; margin-top: 8px;\">Seconds</span>\n    </div>\n  </div>\n  <p style=\"font-size: 0.95rem; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.7;\nmargin: 0;\">\nStay tuned.\n</p>\n\n<h3 style=\"font-size: 1rem; letter-spacing: 0.25em; text-transform: uppercase; margin-top: 20px; margin-bottom: 20px; opacity: 0.85;\">The Wait Is Almost Over</h3>\n\n<form style=\"display: flex; justify-content: center; align-items: flex-end; gap: 12px; margin-top: 10px;\">\n  <input type=\"email\" placeholder=\"Your email\" required\n    style=\"background: transparent; border: none; border-bottom: 1px solid currentColor; padding: 8px 4px; font-size: 0.85rem; letter-spacing: 0.1em; color: inherit; outline: none; width: 220px;\" />\n  <button type=\"submit\"\n    style=\"background: none; border: none; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: inherit; cursor: pointer; padding: 8px 0;\">\n    Notify Me\n  </button>\n</form>\n</div>\n\n<script>\n  (function() {\n    var target = new Date('2026-09-01T00:00:00');\n    function pad(n) { return n < 10 ? '0' + n : n; }\n    function tick() {\n      var now = new Date();\n      var diff = target - now;\n      if (diff <= 0) {\n        document.getElementById('amos-days').textContent = '00';\n        document.getElementById('amos-hours').textContent = '00';\n        document.getElementById('amos-minutes').textContent = '00';\n        document.getElementById('amos-seconds').textContent = '00';\n        return;\n      }\n      var days = Math.floor(diff / 86400000);\n      var hours = Math.floor((diff % 86400000) / 3600000);\n      var minutes = Math.floor((diff % 3600000) / 60000);\n      var seconds = Math.floor((diff % 60000) / 1000);\n      document.getElementById('amos-days').textContent = pad(days);\n      document.getElementById('amos-hours').textContent = pad(hours);\n      document.getElementById('amos-minutes').textContent = pad(minutes);\n      document.getElementById('amos-seconds').textContent = pad(seconds);\n    }\n    tick();\n    setInterval(tick, 1000);\n  })();\n</script>",
+        "color_scheme": "scheme-1",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "main": {
+      "type": "main-404",
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "custom_liquid_FhnfaY",
+    "main"
+  ]
+}

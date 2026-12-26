@@ -1,0 +1,138 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign parts = product.title | split: ' - '
+  assign base = parts | first
+  assign chapter_no = ''
+  for c in product.collections
+    if c.handle == 'block'
+      assign chapter_no = '01'
+      assign chapter = 'The Block'
+    elsif c.handle == 'boardroom'
+      assign chapter_no = '02'
+      assign chapter = 'The Boardroom'
+    endif
+  endfor
+  assign chunks = product.description | split: '<h3>'
+  assign media_count = product.media.size
+-%}
+<section class="r-pdp" id="RProduct-{{ section.id }}" data-r-pdp>
+  <div class="r-pdp__gallery" data-r-gallery>
+    <div class="r-pdp__track">
+      {%- for media in product.media -%}
+        <figure class="r-pdp__media" data-media-id="{{ media.id }}">
+          {%- if forloop.first -%}
+            {{ media.preview_image | image_url: width: 2000 | image_tag: widths: '600, 900, 1200, 1600, 2000', sizes: '(min-width: 990px) 58vw, 100vw', alt: media.alt | default: product.title, loading: 'eager', fetchpriority: 'high' }}
+          {%- else -%}
+            {{ media.preview_image | image_url: width: 2000 | image_tag: widths: '600, 900, 1200, 1600, 2000', sizes: '(min-width: 990px) 58vw, 100vw', alt: media.alt | default: product.title, loading: 'lazy' }}
+          {%- endif -%}
+        </figure>
+      {%- endfor -%}
+    </div>
+    {%- if media_count > 1 -%}
+      <p class="r-pdp__count" aria-hidden="true"><span data-r-media-index>01</span> / {{ media_count | prepend: '0' | slice: -2, 2 }}</p>
+    {%- endif -%}
+  </div>
+
+  <div class="r-pdp__info product__info-container">
+    <div class="r-pdp__sticky">
+      <div class="r-pdp__top">
+        <a class="r-bracket" href="{{ routes.all_products_collection_url }}">Shop</a>
+        {%- if chapter_no != '' -%}<p class="r-pdp__chapter"><span class="r-pdp__no">( {{ chapter_no }} )</span> {{ chapter }}</p>{%- endif -%}
+      </div>
+
+      <h1 class="r-pdp__title">{{ base | escape }}{% if parts.size > 1 %}<span>[{{ parts.last | escape }}]</span>{% endif %}</h1>
+      <p class="r-pdp__price" data-r-price>
+        <span data-r-price-now>{{ current.price | money }}</span>
+        <s data-r-price-was{% unless current.compare_at_price > current.price %} hidden{% endunless %}>{{ current.compare_at_price | money }}</s>
+      </p>
+      <p class="r-pdp__tax">Taxes included. Free shipping in Norway.</p>
+
+      {%- capture dots -%}
+        {%- for p in collections.all.products -%}
+          {%- assign pp = p.title | split: ' - ' -%}
+          {%- if pp.size > 1 and pp[0] == base -%}
+            <a href="{{ p.url }}" class="r-pdp__dot{% if p.id == product.id %} is-on{% endif %}" title="{{ pp[1] | escape }}" aria-label="{{ pp[1] | escape }}"{% if p.id == product.id %} aria-current="true"{% endif %}>{{ p.featured_image | image_url: width: 140 | image_tag: loading: 'lazy', alt: '', width: 70, height: 70 }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if parts.size > 1 -%}
+        <div class="r-pdp__row">
+          <p class="r-pdp__key">Colour <span>{{ parts.last | escape }}</span></p>
+          {%- if dots != blank -%}<div class="r-pdp__dots">{{ dots }}</div>{%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <product-form class="r-pdp__form" data-hide-errors="false">
+        {%- form 'product', product, id: 'RProductForm', novalidate: 'novalidate' -%}
+          <input type="hidden" name="id" value="{{ current.id }}" data-r-variant-id>
+
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              <fieldset class="r-pdp__row r-pdp__option">
+                <legend class="r-pdp__key">{{ option.name | escape }}</legend>
+                <div class="r-pdp__values">
+                  {%- for value in option.values -%}
+                    <label class="r-pdp__value">
+                      <input type="radio" name="r-option-{{ forloop.parentloop.index0 }}" value="{{ value | escape }}" data-r-option="{{ forloop.parentloop.index0 }}" {% if option.selected_value == value %}checked{% endif %}>
+                      <span>{{ value | escape }}</span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endfor -%}
+          {%- endunless -%}
+
+          <div class="r-pdp__row">
+            <label class="r-pdp__key" for="RQty-{{ section.id }}">Quantity</label>
+            <div class="r-pdp__qty">
+              <button type="button" data-r-qty="-1" aria-label="Decrease quantity">&minus;</button>
+              <input id="RQty-{{ section.id }}" type="number" name="quantity" value="1" min="1" inputmode="numeric">
+              <button type="button" data-r-qty="1" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <button type="submit" name="add" class="r-pdp__add"{% unless current.available %} disabled{% endunless %}>
+            <span data-r-add-label>{% if current.available %}Add to cart{% else %}Sold out{% endif %}</span>
+            <em data-r-add-price>{{ current.price | money }}</em>
+            <span class="loading__spinner hidden" aria-hidden="true"></span>
+          </button>
+          <div class="product-form__error-message-wrapper r-pdp__error" role="alert" hidden><span class="product-form__error-message"></span></div>
+          <p class="r-pdp__stock" data-r-stock>{% if current.available %}In stock, ships from Oslo{% else %}This size is sold out{% endif %}</p>
+        {%- endform -%}
+      </product-form>
+
+      {%- render 'amos-bundle', product: product -%}
+
+      <div class="r-pdp__about">
+        {%- if chunks.first != blank -%}<div class="r-pdp__intro rte">{{ chunks | first }}</div>{%- endif -%}
+        {%- for chunk in chunks offset: 1 -%}
+          {%- assign pair = chunk | split: '</h3>' -%}
+          <details class="r-pdp__more"{% if forloop.first %} open{% endif %}>
+            <summary><span class="r-pdp__no">( {{ forloop.index | prepend: '0' | slice: -2, 2 }} )</span><span>{{ pair[0] | strip_html }}</span><i aria-hidden="true"></i></summary>
+            <div class="rte">{{ pair[1] }}</div>
+          </details>
+        {%- endfor -%}
+        <details class="r-pdp__more">
+          <summary><span class="r-pdp__no">( {{ chunks.size | prepend: '0' | slice: -2, 2 }} )</span><span>Shipping &amp; returns</span><i aria-hidden="true"></i></summary>
+          <div class="rte"><p>{{ section.settings.shipping | escape }}</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" data-r-variants>
+    [{%- for v in product.variants -%}{"id":{{ v.id }},"options":{{ v.options | json }},"available":{{ v.available | json }},"price":{{ v.price | money | json }},"compare":{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}null{% endif %},"media":{{ v.featured_media.id | default: 'null' }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]
+  </script>
+</section>
+
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "AMOS ritual product",
+  "class": "r-pdp-section",
+  "settings": [
+    { "type": "text", "id": "shipping", "label": "Shipping & returns text", "default": "Free shipping in Norway. Orders ship from Oslo within 1–3 working days. 30-day returns on unworn pieces." }
+  ]
+}
+{% endschema %}

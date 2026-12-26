@@ -1,0 +1,93 @@
+{%- comment -%}
+  Offer box for the two Rugby Polo colours. The saving is the automatic discount "Both colours for 700 kr" in Shopify;
+  change both together. The saving scales with the price so it follows the customer's currency.
+  Accepts: product
+{%- endcomment -%}
+{%- liquid
+  assign other_handle = ''
+  if product.handle == 'rugby-polo-baby-pink'
+    assign other_handle = 'rugby-polo-baby-blue'
+    assign other_title = 'Rugby Polo - Baby blue'
+    assign other_image = images['rugby-polo-blue-model-1.jpg']
+  elsif product.handle == 'rugby-polo-baby-blue'
+    assign other_handle = 'rugby-polo-baby-pink'
+    assign other_title = 'Rugby Polo - Baby pink'
+    assign other_image = images['rugby-polo-pink-model-3.jpg']
+  endif
+  assign demo = false
+  if other_handle != ''
+    assign other = all_products[other_handle]
+    if other.id == blank
+      if request.design_mode or product.published_at == blank
+        assign demo = true
+      endif
+    endif
+  endif
+-%}
+{%- if other.id != blank or demo -%}
+  {%- liquid
+    assign saving = product.price | times: 20000 | divided_by: 45000
+    if demo
+      assign full = product.price | times: 2
+    else
+      assign full = product.price | plus: other.price
+      assign other_title = other.title
+      assign other_image = other.featured_image
+    endif
+    assign bundle_price = full | minus: saving
+  -%}
+  {{ 'amos-cell.css' | asset_url | stylesheet_tag }}
+  {{ 'amos-bundle.css' | asset_url | stylesheet_tag }}
+  <div class="amos-bundle" data-url="{{ routes.cart_add_url }}.js" data-cart="{{ routes.cart_url }}" {% if demo %}data-demo{% endif %}>
+    <script type="application/json" data-variants>
+      [{%- for variant in product.variants -%}{"id":{{ variant.id }},"title":{{ variant.title | json }},"available":{{ variant.available }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]
+    </script>
+    <div class="amos-bundle__option">
+      <label class="amos-bundle__head">
+        <input type="radio" name="amos-bundle" value="one" autocomplete="off" checked>
+        <span class="amos-bundle__name">{{ product.title | escape }}</span>
+        <span class="amos-bundle__price">{{ product.price | money_without_trailing_zeros }}</span>
+      </label>
+    </div>
+    <div class="amos-bundle__option">
+      <label class="amos-bundle__head">
+        <input type="radio" name="amos-bundle" value="both" autocomplete="off">
+        <span class="amos-bundle__name">Both colours <span class="amos-bundle__save">Save {{ saving | money_without_trailing_zeros }}</span></span>
+        <span class="amos-bundle__price">{{ bundle_price | money_without_trailing_zeros }}<s><span class="visually-hidden">Regular price </span>{{ full | money_without_trailing_zeros }}</s></span>
+      </label>
+      <div class="amos-bundle__body">
+        <div class="amos-bundle__row">
+          {{ product.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+          <div>
+            <p>{{ product.title | escape }}</p>
+            <p>Size <span data-current-size></span>, chosen above</p>
+          </div>
+        </div>
+        <div class="amos-bundle__row">
+          {{ other_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+          <div>
+            <p>{{ other_title | escape }}</p>
+            <fieldset class="amos-cell__sizes">
+              <legend class="visually-hidden">Size for {{ other_title | escape }}</legend>
+              {%- if demo -%}
+                {%- for variant in product.variants -%}
+                  <label><input type="radio" name="amos-bundle-size" value="demo-{{ forloop.index }}" autocomplete="off"><span>{{ variant.title | escape }}</span></label>
+                {%- endfor -%}
+              {%- else -%}
+                {%- for variant in other.variants -%}
+                  <label>
+                    <input type="radio" name="amos-bundle-size" value="{{ variant.id }}" autocomplete="off" {% unless variant.available %}disabled{% endunless %}>
+                    <span>{{ variant.title | escape }}{% unless variant.available %}<em class="visually-hidden"> sold out</em>{% endunless %}</span>
+                  </label>
+                {%- endfor -%}
+              {%- endif -%}
+            </fieldset>
+          </div>
+        </div>
+        <button type="button" class="amos-bundle__add" disabled data-add="Add both to cart" data-select="Select size for {{ other_title | remove: 'Rugby Polo - ' | escape }}">Select size</button>
+        <p class="amos-bundle__error" role="alert"></p>
+      </div>
+    </div>
+  </div>
+  <script src="{{ 'amos-bundle.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}

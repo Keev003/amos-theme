@@ -1,0 +1,294 @@
+{%- comment -%}
+  AMOS start screen: an open-plan office with wooden pillars and pendant lights. Only the monitor in the
+  middle is on, white with the Amos logo in green. The ceiling lights switch on one column at a time from
+  right to left with a quick fluorescent flicker, lighting the room up part by part until it is fully lit,
+  and after a while they switch off again the same way. Random timing.
+  Photo: free licence. Home page only, once per visit. Add ?intro=1 to see it again.
+{%- endcomment -%}
+{%- if request.page_type == 'index' and request.design_mode == false -%}
+  {%- assign ai_photo = 'https://cdn.shopify.com/s/files/1/1031/6451/0491/files/amos-intro-office-3.webp?v=1797032960' -%}
+  {%- assign ai_logo = 'https://cdn.shopify.com/s/files/1/1031/6451/0491/files/AmosGreenLogo.png?width=600' -%}
+  <div class="amos-intro" id="AmosIntro" role="dialog" aria-modal="true" aria-label="{{ shop.name | escape }}" hidden>
+    <div class="ai-cam">
+      <div class="ai-stage" style="--ai-photo: url('{{ ai_photo }}');">
+        <div class="ai-layer ai-dark"></div>
+        <div class="ai-glow"></div>
+        <div class="ai-zones"></div>
+        <div class="ai-layer ai-lit"></div>
+        <div class="ai-tubes"></div>
+        <div class="ai-screen">
+          <img class="ai-screen__logo" src="{{ ai_logo }}" alt="" width="300" height="100">
+          <div class="ai-screen__shade"></div>
+          <div class="ai-screen__grain"></div>
+          <div class="ai-screen__flash"></div>
+        </div>
+      </div>
+    </div>
+    <div class="ai-grain" aria-hidden="true"></div>
+    <div class="amos-intro__ui">
+      <button type="button" class="amos-intro__enter" data-amos-intro-enter>
+        <span class="amos-intro__mouse">Click to enter</span><span class="amos-intro__touch">Tap to enter</span>
+      </button>
+    </div>
+  </div>
+
+  <style>
+    .amos-intro { position: fixed; inset: 0; z-index: 2147483000; background: #05080a; overflow: hidden; cursor: pointer; --ai-screen: 1; --ai-light: 0; }
+    .amos-intro[hidden] { display: none; }
+    .amos-intro div:empty { display: block; }
+    .ai-cam { position: absolute; inset: 0; opacity: 0; transition: opacity 1.8s ease, transform 0.9s cubic-bezier(0.2, 0.6, 0.2, 1); will-change: transform; }
+    .amos-intro.is-ready .ai-cam { opacity: 1; }
+    .ai-stage { position: absolute; left: 0; top: 0; width: 2000px; height: 1333px; transform-origin: 0 0; }
+    .ai-layer, .ai-zone { position: absolute; inset: 0; background: var(--ai-photo) center / 100% 100% no-repeat; }
+    .ai-zones { position: absolute; inset: 0; }
+
+    /* Lights off: the office is almost black */
+    .ai-dark { filter: brightness(0.09) contrast(1.15) saturate(0.45); }
+
+    /* The one screen that is on lights the desk around it */
+    .ai-glow { position: absolute; left: 886px; top: 640px; width: 1100px; height: 760px; margin: -380px 0 0 -550px; border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(225, 236, 255, 0.34), rgba(200, 220, 255, 0.1) 45%, transparent 100%);
+      mix-blend-mode: screen; opacity: calc(var(--ai-screen) * (1 - var(--ai-light))); }
+
+    /* Each light column lights its own part of the room; when all are on, the whole photo shows as it is */
+    .ai-zone { opacity: 0; }
+    .ai-lit { opacity: var(--ai-full, 0); }
+    .ai-tubes { position: absolute; inset: 0; }
+    .ai-tube { position: absolute; height: 8px; margin-top: -4px; border-radius: 4px; background: #fbfdff; opacity: 0; transform-origin: 0 50%;
+      box-shadow: 0 0 10px 3px rgba(235, 245, 255, 0.9), 0 0 60px 18px rgba(220, 235, 255, 0.25); }
+
+    /* The monitor in the middle: white, Amos in green */
+    .ai-screen {
+      position: absolute; left: 801px; top: 579px; width: 172px; height: 102px; overflow: hidden; display: grid; place-items: center;
+      clip-path: polygon(0.4% 3.5%, 98.8% 0.3%, 99.6% 89%, 44% 90.5%, 44% 98%, 0.8% 99%);
+      background: #f6f8fb;
+      filter: brightness(calc(0.7 + 0.32 * var(--ai-screen)));
+      box-shadow: 0 0 3px 0 rgba(235, 245, 255, 0.7);
+    }
+    .ai-screen__logo { position: relative; width: 56%; height: auto; margin-top: -6%; }
+    .ai-screen__shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 45%, transparent 50%, rgba(40, 55, 70, 0.22) 100%); }
+    .ai-screen__grain {
+      position: absolute; inset: -60%; opacity: 0.12; mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation: ai-grain 0.35s steps(4) infinite;
+    }
+    .ai-screen__flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+
+    /* A touch of film grain and a light vignette */
+    .ai-grain {
+      position: absolute; inset: -50%; pointer-events: none; opacity: 0.05; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation: ai-grain 0.9s steps(6) infinite;
+    }
+    .amos-intro::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.35) 100%); }
+    @keyframes ai-grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-6%, 4%); } 40% { transform: translate(5%, -3%); } 60% { transform: translate(-3%, -6%); } 80% { transform: translate(6%, 5%); } 100% { transform: translate(0, 0); } }
+
+    .amos-intro__ui { position: absolute; z-index: 1; inset: auto 0 0; display: grid; justify-items: center; padding: 0 1.6rem calc(4.4rem + env(safe-area-inset-bottom)); pointer-events: none; transition: opacity 0.4s ease; }
+    .amos-intro__enter { pointer-events: auto; min-height: 4.4rem; padding: 0 1.6rem; border: 0; background: none; color: rgba(255, 255, 255, 0.7); font: inherit; font-size: 1.2rem; letter-spacing: 0.26em; text-transform: uppercase; cursor: pointer; opacity: 0; transition: opacity 1s ease 1.4s, color 0.3s ease; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
+    .amos-intro.is-ready .amos-intro__enter { opacity: 1; }
+    .amos-intro__enter:hover { color: #fff; }
+    .amos-intro__enter:focus-visible { outline: 1px solid rgba(255, 255, 255, 0.6); outline-offset: 2px; }
+    .amos-intro__touch { display: none; }
+    @media (hover: none), (pointer: coarse) { .amos-intro__mouse { display: none; } .amos-intro__touch { display: inline; } }
+
+    /* Entering: the camera moves into the screen, it turns white, the shop appears */
+    .amos-intro.is-entering { cursor: default; }
+    .amos-intro.is-entering .amos-intro__ui { opacity: 0; }
+    .amos-intro.is-entering .ai-cam { transform: scale(var(--ai-zoom, 10)) !important; transform-origin: var(--ai-ox, 50%) var(--ai-oy, 50%); transition: transform 1.3s cubic-bezier(0.7, 0, 0.25, 1); }
+    .amos-intro.is-entering .ai-screen__flash { animation: ai-flash 1.3s ease-in forwards; }
+    .amos-intro.is-leaving { opacity: 0; transition: opacity 0.7s ease; }
+    @keyframes ai-flash { 0%, 50% { opacity: 0; } 100% { opacity: 1; } }
+
+    /* While the start screen is open: no top bar, no chat button, and the shop waits to make its entrance */
+    html.amos-intro-on { overflow: hidden; }
+    html.amos-intro-on shopify-chat,
+    html.amos-intro-on #shopify-chat,
+    html.amos-intro-on .announcement-bar-section { display: none !important; }
+    html.amos-intro-on #MainContent > .shopify-section,
+    html.amos-intro-on .slideshow .banner__media img,
+    html.amos-intro-on .slideshow .banner__box > * { animation-play-state: paused; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ai-grain, .ai-screen__grain { animation: none; }
+      .ai-cam { transition: opacity 0.4s ease; }
+    }
+  </style>
+
+  <script>
+    (function () {
+      var intro = document.getElementById('AmosIntro');
+      if (!intro) return;
+      var force = /[?&]intro=1/.test(location.search);
+      var seen = false;
+      try { seen = sessionStorage.getItem('amos-intro-seen') === '1'; } catch (e) {}
+      if (seen && !force) { intro.remove(); return; }
+
+      var root = document.documentElement;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.body.appendChild(intro);
+      intro.hidden = false;
+      root.classList.add('amos-intro-on');
+
+      var cam = intro.querySelector('.ai-cam');
+      var stage = intro.querySelector('.ai-stage');
+      var screenEl = intro.querySelector('.ai-screen');
+      function rnd(a, b) { return a + Math.random() * (b - a); }
+      function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+      /* Cover the screen with the photo, the monitor in the middle and a little above centre */
+      var W = 2000, H = 1333, PC_X = 886, PC_Y = 630;
+      function fit() {
+        var vw = intro.clientWidth, vh = intro.clientHeight;
+        var s = Math.max(vw / W, vh / H) * 1.04;
+        var x = clamp(vw / 2 - PC_X * s, vw - W * s, 0);
+        var y = clamp(vh * 0.45 - PC_Y * s, vh - H * s, 0);
+        stage.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+      }
+      fit();
+      window.addEventListener('resize', fit);
+
+      /* The pendant lights in the photo, as lines [x1, y1, x2, y2, thickness], grouped into columns that
+         each light their own part of the room: [centre x, reach] */
+      var COLS = [
+        { x: 270, w: 560, tubes: [[244, 306, 369, 344, 7], [194, 394, 306, 413, 6], [0, 350, 26, 356, 5]] },
+        { x: 560, w: 620, tubes: [[488, 38, 656, 219, 11], [488, 388, 563, 413, 6]] },
+        { x: 800, w: 520, tubes: [[731, 306, 781, 356, 6], [806, 394, 831, 413, 5]] },
+        { x: 1130, w: 560, tubes: [[1175, 306, 1125, 356, 6], [1100, 388, 1075, 410, 5]] },
+        { x: 1350, w: 620, tubes: [[1406, 50, 1244, 219, 11], [1413, 394, 1350, 410, 6]] },
+        { x: 1600, w: 560, tubes: [[1638, 306, 1513, 350, 7], [1619, 388, 1575, 400, 5]] },
+        { x: 1930, w: 520, tubes: [[1875, 219, 2000, 181, 9]] }
+      ];
+      var zonesEl = intro.querySelector('.ai-zones'), tubesEl = intro.querySelector('.ai-tubes');
+      COLS.forEach(function (C) {
+        var z = document.createElement('div');
+        z.className = 'ai-zone';
+        var m = 'radial-gradient(' + C.w + 'px 1300px at ' + C.x + 'px 250px, #000 0%, rgba(0,0,0,0.75) 35%, transparent 100%)';
+        z.style.webkitMaskImage = m; z.style.maskImage = m;
+        zonesEl.appendChild(z);
+        C.zone = z;
+        C.tubeEls = C.tubes.map(function (t) {
+          var el = document.createElement('div');
+          el.className = 'ai-tube';
+          var dx = t[2] - t[0], dy = t[3] - t[1];
+          el.style.left = t[0] + 'px'; el.style.top = t[1] + 'px';
+          el.style.width = Math.hypot(dx, dy) + 'px'; el.style.height = t[4] + 'px'; el.style.marginTop = (-t[4] / 2) + 'px';
+          el.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)';
+          tubesEl.appendChild(el);
+          return el;
+        });
+      });
+
+      /* Each column has its own level; the full photo fades in only when every light is on */
+      var level = COLS.map(function () { return 0; }), dip = 1, timer, timers = [];
+      function apply() {
+        var sum = 0, min = 1;
+        for (var i = 0; i < COLS.length; i++) {
+          var v = level[i] * dip;
+          COLS[i].zone.style.opacity = v.toFixed(3);
+          COLS[i].tubeEls.forEach(function (el) { el.style.opacity = (v * 0.55).toFixed(3); });
+          sum += v; min = Math.min(min, v);
+        }
+        intro.style.setProperty('--ai-light', (sum / COLS.length).toFixed(3));
+        intro.style.setProperty('--ai-full', min.toFixed(3));
+      }
+      function setAll(v) { for (var i = 0; i < level.length; i++) level[i] = v; apply(); }
+      function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+      var ORDER = COLS.map(function (C, i) { return i; }).sort(function (a, b) { return COLS[b].x - COLS[a].x; });
+      /* One light switching: a couple of quick fluorescent blinks, then it settles */
+      function flick(i, to, at) {
+        var t = at, n = to ? 1 + Math.floor(Math.random() * 3) : Math.floor(Math.random() * 2);
+        for (var k = 0; k < n; k++) {
+          later(function () { level[i] = to ? rnd(0.5, 1) : rnd(0.3, 0.7); apply(); }, t); t += rnd(40, 90);
+          later(function () { level[i] = to ? rnd(0, 0.15) : 0; apply(); }, t); t += rnd(40, 110);
+        }
+        later(function () { level[i] = to; apply(); }, t);
+        return t;
+      }
+      /* Right to left, then a random wait, then the other way */
+      function sweep(to) {
+        var at = 0, end = 0;
+        ORDER.forEach(function (i) { end = Math.max(end, flick(i, to, at)); at += rnd(150, 380); });
+        var wait = to ? rnd(2500, 6500) : (Math.random() < 0.25 ? rnd(600, 1500) : rnd(1800, 5000));
+        timer = setTimeout(function () { sweep(to ? 0 : 1); }, end + wait);
+      }
+
+      /* The screen breathes very slightly */
+      function hum(now) {
+        if (!intro.isConnected) return;
+        intro.style.setProperty('--ai-screen', ((0.95 + Math.sin(now / 800) * 0.03) * dip).toFixed(3));
+        requestAnimationFrame(hum);
+      }
+      function glitch() {
+        var n = 0;
+        (function s() { dip = n % 2 ? 1 : rnd(0.2, 0.6); apply(); if (++n < 5) setTimeout(s, rnd(30, 90)); else { dip = 1; apply(); } })();
+      }
+
+      /* Cursor: the view drifts slightly, and fast movement makes the lights blink */
+      var last = null;
+      intro.addEventListener('pointermove', function (e) {
+        if (intro.classList.contains('is-entering')) return;
+        var dx = e.clientX / window.innerWidth - 0.5, dy = e.clientY / window.innerHeight - 0.5;
+        if (!reduce) cam.style.transform = 'translate(' + (-dx * 22) + 'px,' + (-dy * 12) + 'px) scale(1.03)';
+        var now = performance.now();
+        if (last && !reduce) {
+          var speed = Math.hypot(e.clientX - last.x, e.clientY - last.y) / Math.max(now - last.t, 1);
+          if (Math.random() < Math.min(speed * 0.04, 0.3)) glitch();
+        }
+        last = { x: e.clientX, y: e.clientY, t: now };
+      });
+
+      var closed = false;
+      function close(instant) {
+        if (closed) return;
+        closed = true;
+        clearTimeout(timer); timers.forEach(clearTimeout);
+        try { sessionStorage.setItem('amos-intro-seen', '1'); } catch (e) {}
+        root.classList.remove('amos-intro-on');
+        intro.classList.add('is-leaving');
+        window.removeEventListener('resize', fit);
+        setTimeout(function () { intro.remove(); }, instant ? 0 : 720);
+      }
+
+      function enter() {
+        if (closed || intro.classList.contains('is-entering')) return;
+        if (reduce) return close();
+        var r = screenEl.getBoundingClientRect();
+        cam.style.transform = 'none';
+        intro.style.setProperty('--ai-ox', (r.left + r.width / 2) + 'px');
+        intro.style.setProperty('--ai-oy', (r.top + r.height / 2) + 'px');
+        intro.style.setProperty('--ai-zoom', (Math.max(window.innerWidth / r.width, window.innerHeight / r.height) * 1.2).toFixed(2));
+        void cam.offsetWidth;
+        intro.classList.add('is-entering');
+        setTimeout(close, 1250);
+      }
+      intro.addEventListener('click', enter);
+      document.addEventListener('keydown', function onKey(e) {
+        if (closed) return document.removeEventListener('keydown', onKey);
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); enter(); }
+      });
+      intro.addEventListener('wheel', function (e) { if (e.deltaY > 8) enter(); }, { passive: true });
+
+      /* Wait for the photo; if it never comes, go straight to the shop */
+      var giveUp = setTimeout(function () { if (!intro.classList.contains('is-ready')) close(true); }, 8000);
+      var img = new Image();
+      img.onload = function () {
+        clearTimeout(giveUp);
+        intro.classList.add('is-ready');
+        requestAnimationFrame(hum);
+        if (reduce) setAll(1); else timer = setTimeout(function () { sweep(1); }, rnd(900, 1800));
+        var btn = intro.querySelector('[data-amos-intro-enter]');
+        if (btn) { try { btn.focus({ preventScroll: true }); } catch (e) {} }
+      };
+      img.onerror = function () { clearTimeout(giveUp); close(true); };
+      img.src = '{{ ai_photo }}';
+      window.__amosIntro = { setAll: function (v) { clearTimeout(timer); timers.forEach(clearTimeout); setAll(v); } };
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "AMOS start screen",
+  "settings": []
+}
+{% endschema %}
