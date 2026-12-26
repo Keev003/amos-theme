@@ -10,6 +10,8 @@ This repository holds the Shopify theme behind [amosclothing.com](https://amoscl
 
 I'm the founder of AMOS. I have a bachelor's degree in software engineering, and I design and build the brand's online store myself. This repository is where the code behind it lives.
 
+Connect with me on [LinkedIn](https://www.linkedin.com/in/kevin-evensen-094a21383).
+
 ## The theme
 
 The site is a Shopify theme built on Dawn, Shopify's open-source starter theme, and heavily reworked around the AMOS identity.
@@ -44,6 +46,7 @@ shopify theme push   # upload changes to an unpublished theme
 
 - Shop: [amosclothing.com](https://amosclothing.com)
 - Instagram: [@amosclothing.osl](https://www.instagram.com/amosclothing.osl)
+- LinkedIn (founder): [linkedin.com/in/kevin-evensen-094a21383](https://www.linkedin.com/in/kevin-evensen-094a21383)
 
 ---
 
